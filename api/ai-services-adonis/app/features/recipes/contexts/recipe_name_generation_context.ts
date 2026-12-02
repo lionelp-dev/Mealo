@@ -1,14 +1,18 @@
-import type { RecipeGenerator, RecipeRepository } from '../contracts/recipe_discovery_contracts.ts'
 import z from 'zod'
 
-export type RecipeNameGenerationContext = {
-  ownerId: number
-  recipeGenerator: RecipeGenerator
-  recipeRepository: RecipeRepository
-}
+export const RecipeNameDeduplicationScopeSchema = z.discriminatedUnion('source', [
+  z.object({
+    source: z.literal('application'),
+    ownerId: z.number().int().positive(),
+  }),
+  z.object({
+    source: z.literal('recipe_book'),
+  }),
+])
 
 export const RecipeNameGenerationContextSchema = z.object({
-  ownerId: z.number().int().positive(),
-  recipeGenerator: z.custom<RecipeGenerator>(),
-  recipeRepository: z.custom<RecipeRepository>(),
+  deduplicationScope: RecipeNameDeduplicationScopeSchema,
 })
+
+export type RecipeNameGenerationContext = z.output<typeof RecipeNameGenerationContextSchema>
+export type RecipeNameDeduplicationScope = z.output<typeof RecipeNameDeduplicationScopeSchema>

@@ -4,7 +4,6 @@ type ParamValue = string | number | bigint | boolean
 
 export type ScannedRoutes = {
   ALL: {
-    'recipe_generation.generate': { paramsTuple?: []; params?: {} }
     'recipe_discovery.discover': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -12,7 +11,6 @@ export type ScannedRoutes = {
   HEAD: {
   }
   POST: {
-    'recipe_generation.generate': { paramsTuple?: []; params?: {} }
     'recipe_discovery.discover': { paramsTuple?: []; params?: {} }
   }
 }

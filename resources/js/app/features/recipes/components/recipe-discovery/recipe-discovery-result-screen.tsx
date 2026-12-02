@@ -44,7 +44,6 @@ export function RecipeDiscoveryResultScreen({
     <section className="h-full min-h-0 flex-1 overflow-y-auto px-4 pt-0 pb-4 sm:px-6 sm:pt-0 sm:pb-6 lg:col-start-2 lg:row-start-1 lg:px-10 lg:py-7">
       <div className="max-w-3xl">
         <DiscoveryModeHeader />
-        <Header />
         <div className="mt-5 flex items-center">
           <button
             type="button"
@@ -169,19 +168,6 @@ export function RecipeDiscoveryResultScreen({
         {error && <ErrorState error={error} retry={onRetry} />}
       </div>
     </section>
-  );
-}
-
-function Header() {
-  return (
-    <header className="flex flex-col gap-1 pt-3 sm:pt-5 lg:pt-0">
-      <Typography as="h1" variant="body-2xl" weight="bold" tone="secondary">
-        Qu'est-ce qui vous ferait plaisir ?
-      </Typography>
-      <Typography as="p" variant="body" tone="secondary">
-        Laissez vos envies vous inspirer de nouvelles recettes.
-      </Typography>
-    </header>
   );
 }
 

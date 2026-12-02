@@ -72,12 +72,48 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#a7f3d0,#fcd34d,#fb7185,#fdba74,#67e8f9\" \"php artisan serve\" \"php artisan queue:work --queue=default --tries=1 --timeout=300 --sleep=3\" \"php artisan queue:work --queue=recipes-ai-generation --tries=1 --timeout=300 --sleep=3\" \"php artisan queue:work --queue=recipes-images-ai-generation --tries=1 --timeout=300 --sleep=3\" \"php artisan pail --timeout=0\" \"npm run dev\" \"cd api/ai-services-adonis && pnpm dev\" --names=server,queue-default,queue-recipes,queue-images,logs,vite,ai-service --kill-others"
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#a7f3d0,#fcd34d,#fb7185,#fdba74,#67e8f9\" \"composer dev:server\" \"composer dev:queue-default\" \"composer dev:queue-recipes\" \"composer dev:queue-images\" \"composer dev:logs\" \"composer dev:vite\" \"composer dev:ai\" --names=server,queue-default,queue-recipes,queue-images,logs,vite,ai-service --kill-others"
+        ],
+        "dev:without-ai-services": [
+            "Composer\\Config::disableProcessTimeout",
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#a7f3d0,#fcd34d,#fb7185,#fdba74\" \"composer dev:server\" \"composer dev:queue-default\" \"composer dev:queue-recipes\" \"composer dev:queue-images\" \"composer dev:logs\" \"composer dev:vite\" --names=server,queue-default,queue-recipes,queue-images,logs,vite --kill-others"
         ],
         "dev:ssr": [
             "npm run build:ssr",
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#a7f3d0,#fcd34d,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:work --queue=default --tries=1 --timeout=300 --sleep=3\" \"php artisan queue:work --queue=recipes-ai-generation --tries=1 --timeout=300 --sleep=3\" \"php artisan queue:work --queue=recipes-images-ai-generation --tries=1 --timeout=300 --sleep=3\" \"php artisan pail --timeout=0\" \"php artisan inertia:start-ssr\" --names=server,queue-default,queue-recipes,queue-images,logs,ssr --kill-others"
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#a7f3d0,#fcd34d,#fb7185,#fdba74\" \"composer dev:server\" \"composer dev:queue-default\" \"composer dev:queue-recipes\" \"composer dev:queue-images\" \"composer dev:logs\" \"composer dev:ssr-server\" --names=server,queue-default,queue-recipes,queue-images,logs,ssr --kill-others"
+        ],
+        "dev:server": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php artisan serve"
+        ],
+        "dev:queue-default": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php artisan queue:work --queue=default --tries=1 --timeout=300 --sleep=3"
+        ],
+        "dev:queue-recipes": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php artisan queue:work --queue=recipes-ai-generation --tries=1 --timeout=300 --sleep=3"
+        ],
+        "dev:queue-images": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php artisan queue:work --queue=recipes-images-ai-generation --tries=1 --timeout=300 --sleep=3"
+        ],
+        "dev:logs": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php artisan pail --timeout=0"
+        ],
+        "dev:vite": [
+            "Composer\\Config::disableProcessTimeout",
+            "npm run dev"
+        ],
+        "dev:ai": [
+            "Composer\\Config::disableProcessTimeout",
+            "pnpm --dir api/ai-services-adonis dev"
+        ],
+        "dev:ssr-server": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php artisan inertia:start-ssr"
         ],
         "lint": "vendor/bin/pint",
         "test:types": "phpstan analyse --memory-limit=512M",

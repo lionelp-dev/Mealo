@@ -1,18 +1,15 @@
 import { StateSchema } from '@langchain/langgraph'
+import { generationCostSchema } from '../contracts/generation_costs.ts'
+import {
+  recipeNameRequestSchema,
+  recipeNameResultSchema,
+} from '../contracts/recipe_name_generation_contracts.ts'
 import z from 'zod'
 
-const recipeNameGenerationRequestSchema = z.object({
-  prompt: z.string(),
-  requiredMealTimeSlug: z.string().nullable(),
-})
-
-const generatedRecipeNameResultSchema = recipeNameGenerationRequestSchema.extend({
-  name: z.string().trim().min(1).max(255),
-})
-
 export const RecipeNameGenerationState = new StateSchema({
-  pendingRecipeNameRequests: z.array(recipeNameGenerationRequestSchema).default([]),
-  generatedRecipeNameResults: z.array(generatedRecipeNameResultSchema).default([]),
-  acceptedRecipeNameResults: z.array(generatedRecipeNameResultSchema).default([]),
+  pendingRecipeNameRequests: z.array(recipeNameRequestSchema).default([]),
+  generatedRecipeNameResults: z.array(recipeNameResultSchema).default([]),
+  acceptedRecipeNameResults: z.array(recipeNameResultSchema).default([]),
   excludedRecipeNames: z.array(z.string()).default([]),
+  generationCosts: z.array(generationCostSchema).default([]),
 })

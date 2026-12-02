@@ -78,6 +78,26 @@ Lancer l'application en développement :
 composer dev
 ```
 
+Cette commande utilise `npx concurrently` pour lancer en parallèle les scripts Composer de chaque service : Laravel, les workers de queues, les logs, Vite et le service IA Adonis.
+
+Chaque service peut aussi être lancé séparément :
+
+```bash
+composer dev:server
+composer dev:queue-default
+composer dev:queue-recipes
+composer dev:queue-images
+composer dev:logs
+composer dev:vite
+composer dev:ai
+```
+
+Lancer l'application sans démarrer le service IA Adonis (Laravel, les workers de queues, les logs et Vite restent démarrés) :
+
+```bash
+composer dev:no-ai
+```
+
 ## Documentation
 
 La description de l'architecture backend et frontend, des tests et de l'intégration continue est disponible dans la [documentation technique](docs/documentation-technique.md).

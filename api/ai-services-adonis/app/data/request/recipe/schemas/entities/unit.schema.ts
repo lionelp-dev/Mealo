@@ -1,4 +1,3 @@
-import type { Unit } from '@laravel-types/generated'
 import z from 'zod'
 
 export const units = [
@@ -33,6 +32,6 @@ export const units = [
   'bag',
   'to taste',
   'as needed',
-] as const satisfies readonly Unit[]
+] as const
 
-export const unitSchema = z.enum(units) satisfies z.ZodType<Unit>
+export const unitSchema = z.enum(units)

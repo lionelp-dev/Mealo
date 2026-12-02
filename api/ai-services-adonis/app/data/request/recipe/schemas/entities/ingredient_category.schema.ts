@@ -1,4 +1,3 @@
-import type { IngredientCategoryEnum } from '@laravel-types/generated'
 import z from 'zod'
 
 export const ingredientCategories = [
@@ -25,8 +24,6 @@ export const ingredientCategories = [
   'boissons',
   'produits-prepares',
   'autres',
-] as const satisfies readonly IngredientCategoryEnum[]
+] as const
 
-export const ingredientCategorySchema = z.enum(
-  ingredientCategories
-) satisfies z.ZodType<IngredientCategoryEnum>
+export const ingredientCategorySchema = z.enum(ingredientCategories)
