@@ -31,11 +31,11 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           cache: 'pnpm'
 
       - name: Install Node Dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Install Dependencies
         env:
@@ -49,7 +49,7 @@ jobs:
         run: pnpm run build
 
       - name: Copy Environment File
-        run: cp .env.example .env
+        run: cp .env.exemple .env
 
       - name: Generate Application Key
         run: php artisan key:generate

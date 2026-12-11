@@ -57,7 +57,7 @@ generateRecipes.form = generateRecipesForm
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
-* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @see app/Http/Controllers/RecipeGenerationController.php:113
 * @route '/recipes/generate-image'
 */
 export const generateRecipeImage = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -72,7 +72,7 @@ generateRecipeImage.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
-* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @see app/Http/Controllers/RecipeGenerationController.php:113
 * @route '/recipes/generate-image'
 */
 generateRecipeImage.url = (options?: RouteQueryOptions) => {
@@ -81,7 +81,7 @@ generateRecipeImage.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
-* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @see app/Http/Controllers/RecipeGenerationController.php:113
 * @route '/recipes/generate-image'
 */
 generateRecipeImage.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -91,7 +91,7 @@ generateRecipeImage.post = (options?: RouteQueryOptions): RouteDefinition<'post'
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
-* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @see app/Http/Controllers/RecipeGenerationController.php:113
 * @route '/recipes/generate-image'
 */
 const generateRecipeImageForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -101,7 +101,7 @@ const generateRecipeImageForm = (options?: RouteQueryOptions): RouteFormDefiniti
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
-* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @see app/Http/Controllers/RecipeGenerationController.php:113
 * @route '/recipes/generate-image'
 */
 generateRecipeImageForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

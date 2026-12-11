@@ -6,6 +6,8 @@ parameters:
     constant_type: 0
   paths:
     - app
+  stubFiles:
+    - stubs/json-schema.stub
   bootstrapFiles:
     - vendor/pestphp/pest/src/Functions.php
     - vendor/pestphp/pest-plugin-laravel/src/Autoload.php

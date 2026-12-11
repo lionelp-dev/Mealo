@@ -15,7 +15,7 @@ Elle repose sur quatre fonctionnalités principales :
 
 - PHP 8.2+ ;
 - Composer ;
-- Node.js 22 ;
+- Node.js 24+ ;
 - pnpm 10 ;
 - SQLite.
 
@@ -27,22 +27,45 @@ Installer les dépendances backend :
 composer install
 ```
 
-Installer les dépendances frontend :
+Installer les dépendances frontend et du service IA :
 
 ```bash
 pnpm install
 ```
 
-Créer le fichier d'environnement local :
+Créer les fichiers d'environnement locaux sans remplacer les fichiers existants :
 
 ```bash
-cp .env.example .env
+cp -n .env.exemple .env
+cp -n api/ai-services-adonis/.env.exemple api/ai-services-adonis/.env
 ```
 
 Générer la clé applicative Laravel :
 
 ```bash
 php artisan key:generate
+```
+
+Générer la clé applicative du service IA :
+
+```bash
+(cd api/ai-services-adonis && node ace generate:key)
+```
+
+Générer un jeton, copier la veur affichée et metter la dans chacun de ces deux fichiers :
+
+```bash
+openssl rand -hex 32
+```
+
+```dotenv
+# .env (à la racine du projet)
+AI_SERVICE_TOKEN=
+```
+
+```dotenv
+# api/ai-services-adonis/.env
+SERVICE_TOKEN=
 ```
 
 Créer la base de données SQLite :
@@ -54,17 +77,36 @@ touch database/database.sqlite
 Renseigner les mots de passe utilisés par les utilisateurs créés par les seeders :
 
 ```dotenv
+ADMIN_PASSWORD=...
 USERS_DEV_PASSWORD=...
 USERS_TEST_PASSWORD=...
 ```
 
-Optionnel pour l'installation, mais requis pour générer du contenu IA : renseigner une vraie clé OpenRouter.
+La clé OpenRouter est facultative pour installer et tester la découverte de recettes : le service IA est configuré par défaut en mode `read`, qui utilise une bibliothèque de recettes existantes. Pour générer du contenu avec l'IA, renseigner une vraie clé OpenRouter dans les deux fichiers :
 
 ```dotenv
-OPEN_ROUTER_API_KEY=...
+# .env (à la racine du projet)
+OPENROUTER_API_KEY=...
 ```
 
-Appliquer les migrations puis charger les données initiales :
+```dotenv
+# api/ai-services-adonis/.env
+OPENROUTER_API_KEY=...
+```
+
+Choisir le mode de découverte des recettes dans le fichier du service IA :
+
+```dotenv
+# api/ai-services-adonis/.env
+RECIPE_GENERATION_MODE=read
+```
+
+- `read` lit des recettes dans une bibliothèque préalablement alimentée, sans génération IA.
+- `generate` génère des recettes avec l'IA et nécessite une clé OpenRouter.
+
+Pour changer de mode, remplacer `read` par `generate` (ou inversement), puis redémarrer le service IA. Voir son [README](api/ai-services-adonis/README.md) pour la configuration et la création de la bibliothèque de recettes.
+
+Appliquer les migrations :
 
 ```bash
 php artisan migrate --seed

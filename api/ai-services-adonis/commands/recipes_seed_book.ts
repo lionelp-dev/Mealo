@@ -6,7 +6,7 @@ import type { CommandOptions } from '@adonisjs/core/types/ace'
 
 const RECIPE_BOOK_SEED_PROMPT =
   'Propose des recettes variées, appétissantes et réalistes pour alimenter une bibliothèque de recettes.'
-const RECIPE_BOOK_SEED_BATCH_COUNT = 5
+const RECIPE_BOOK_SEED_BATCH_COUNT = 10
 
 export default class RecipesSeedBook extends BaseCommand {
   static commandName = 'recipes:seed-book'

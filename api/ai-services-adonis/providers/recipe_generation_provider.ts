@@ -2,6 +2,8 @@ import type { ApplicationService } from '@adonisjs/core/types'
 import env from '#start/env'
 import { OpenRouterImageGenerator } from '../app/services/openrouter_image_generator.ts'
 import { TraceExternalCall } from '../app/services/trace_external_call.ts'
+import { RecipeRepository } from '../app/repositories/recipe_repository.ts'
+import { RecipeApplicationRepository } from '../app/repositories/recipe_application_repository.ts'
 import { RecipeGenerationBase } from '../app/use_cases/recipe_generation_base_use_case.ts'
 import { RecipesBookUseCase } from '../app/use_cases/recipes_book_use_case.ts'
 import { RecipeGenerationUseCase } from '../app/use_cases/recipe_generation_use_case.ts'
@@ -10,6 +12,8 @@ export default class RecipeGenerationProvider {
   constructor(protected app: ApplicationService) {}
 
   register() {
+    this.app.container.bind(RecipeRepository, (resolver) => resolver.make(RecipeApplicationRepository))
+
     this.app.container.bind(OpenRouterImageGenerator, async (resolver) => {
       return new OpenRouterImageGenerator({}, await resolver.make(TraceExternalCall))
     })

@@ -1,0 +1,16 @@
+<?php
+
+namespace Illuminate\Contracts\JsonSchema;
+
+interface JsonSchema
+{
+    // Laravel's contract documents Types\String, but its implementation returns StringType.
+    /** @return \Illuminate\JsonSchema\Types\StringType */
+    public function string();
+}
+
+namespace Illuminate\JsonSchema\Types;
+
+class Type {}
+
+class StringType extends Type {}

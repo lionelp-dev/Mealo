@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Actions\Recipes\RecipeAIGenerationAction;
 use App\Actions\Recipes\RecipeDiscoveryJobState;
 use App\Actions\Recipes\RecipeImageAIGenerationAction;
+use App\Actions\Recipes\RecipePrefillAction;
 use App\Actions\Recipes\RecipeStoreAction;
 use App\Data\Requests\Recipe\RecipeAIGeneratedStoreRequestData;
 use App\Data\Requests\Recipe\RecipeAIGenerationRequestData;
@@ -30,17 +30,17 @@ class RecipeGenerationController extends Controller
 
     public function generateRecipePreview(
         RecipeAIGenerationRequestData $recipeAIGenerationRequestData,
-        RecipeAIGenerationAction $recipeAIGenerationAction,
+        RecipePrefillAction $recipePrefillAction,
     ): Response|RedirectResponse {
         try {
             Gate::authorize('create', Recipe::class);
 
-            $recipes = $recipeAIGenerationAction->execute(
-                $this->makeRecipeAIGenerationRequest($recipeAIGenerationRequestData, null, 1),
-                false,
-            );
+            $prompt = $recipeAIGenerationRequestData->prompt ?? $recipeAIGenerationRequestData->message['content'] ?? null;
+            if (! is_string($prompt) || trim($prompt) === '') {
+                throw new \InvalidArgumentException('A recipe description is required.');
+            }
 
-            $recipe = $recipes[0] ?? throw new \Exception('No recipe generated from AI response.');
+            $recipe = $recipePrefillAction->execute($prompt);
 
             session()->flash('success', RecipePrefilledMessage::message());
 
@@ -108,22 +108,6 @@ class RecipeGenerationController extends Controller
         } catch (\Exception $exception) {
             return back()->with('error', RecipeGenerationFailedMessage::message());
         }
-    }
-
-    private function makeRecipeAIGenerationRequest(
-        RecipeAIGenerationRequestData $requestData,
-        ?string $mealTimeSlug,
-        int $count,
-    ): RecipeAIGenerationRequestData {
-        return RecipeAIGenerationRequestData::validateAndCreate([
-            'prompt' => $requestData->prompt,
-            'message' => $requestData->message,
-            'context' => [
-                'meal_time' => $mealTimeSlug,
-                'count' => $count,
-            ],
-            'image_generation' => $requestData->image_generation,
-        ]);
     }
 
     public function generateRecipeImage(

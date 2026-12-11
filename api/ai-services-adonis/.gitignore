@@ -3,9 +3,11 @@ node_modules
 build
 tmp/*
 !tmp/.gitkeep
+!tmp/recipe_book.sqlite
 
 # Secrets
 .env
+.env.docker
 .env.local
 .env.production.local
 .env.development.local

@@ -75,6 +75,16 @@ _Mesures indicatives, variables selon les modèles et les conditions d'exécutio
 
 ## Installation et utilisation
 
+### Déploiement avec un buildpack Node.js
+
+Configurez le dossier source sur `api/ai-services-adonis` et utilisez Node.js 24 ou supérieur. Si le buildpack installe les dépendances avec npm et ne fournit pas pnpm, configurez la commande de build suivante :
+
+```bash
+npm install --include=dev && node ace build
+```
+
+La réinstallation inclut les dépendances de développement nécessaires à la compilation, même si le buildpack les a supprimées avant la commande personnalisée. Utilisez `node build/bin/server.js` comme commande de démarrage et définissez les variables d'environnement nécessaires sur la plateforme.
+
 ### Prérequis
 
 - Node.js 24 ou supérieur.
@@ -84,11 +94,10 @@ _Mesures indicatives, variables selon les modèles et les conditions d'exécutio
 
 ### Installation et démarrage
 
-Le projet est configuré par défaut pour utiliser une bibliothèque de recettes déjà alimentée, permettant de tester l'API sans clé OpenRouter.
+Le projet est configuré par défaut pour utiliser une bibliothèque de recettes déjà alimentée, permettant de tester l'API sans clé OpenRouter. Installez les dépendances depuis la racine du dépôt avec `pnpm install`, puis exécutez les commandes suivantes depuis ce dossier :
 
 ```bash
-pnpm install
-cp .env.example .env
+cp .env.exemple .env
 node ace generate:key
 ```
 
@@ -141,7 +150,7 @@ RECIPE_BOOK_SQLITE_DB=tmp/recipe_book.sqlite
 
 #### Renouveler la bibliothèque de recettes
 
-Pour générer de nouvelles recettes et leurs visuels, gardez `RECIPE_GENERATION_MODE=read` et renseignez votre clé OpenRouter :
+Pour générer de nouvelles recettes et leurs visuels, renseignez votre clé OpenRouter et le chemin `RECIPE_BOOK_SQLITE_DB`. La commande fonctionne quel que soit le mode `RECIPE_GENERATION_MODE` et ne nécessite pas de connexion à la base de l'application :
 
 ```dotenv
 OPENROUTER_API_KEY=...

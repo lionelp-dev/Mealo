@@ -1,5 +1,5 @@
 import { RECIPE_GENERATION_BATCH_SIZE } from '../constants.ts'
-import { RecipeApplicationRepository } from '../repositories/recipe_application_repository.ts'
+import { RecipeRepository } from '../repositories/recipe_repository.ts'
 import {
   RecipeGenerationBase,
   type RecipeGenerationRequest,
@@ -18,7 +18,7 @@ export class RecipeGenerationUseCase extends RecipeGenerationBase {
   constructor(
     private readonly recipeNameGenerationGraph: RecipeNameGenerationGraph,
     private readonly recipeGenerationGraph: RecipeGenerationGraph,
-    private readonly recipeRepository: RecipeApplicationRepository,
+    private readonly recipeRepository: RecipeRepository,
     private readonly resultBuilder: RecipeGenerationResultBuilder
   ) {
     super()

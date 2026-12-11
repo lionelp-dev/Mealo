@@ -1,13 +1,12 @@
 import type { GraphNode } from '@langchain/langgraph'
 import { inject } from '@adonisjs/core'
 import { type RecipeNameGenerationState } from '../recipe_name_generation_state.ts'
-import { RecipeApplicationRepository } from '../../../repositories/recipe_application_repository.ts'
 import { RecipeRepository } from '../../../repositories/recipe_repository.ts'
 import type { RecipeNameGenerationContext } from '../recipe_name_generation_context.ts'
 
 @inject()
 export class RecipeCheckDuplicateNamesNode {
-  constructor(private readonly repository: RecipeApplicationRepository) {}
+  constructor(private readonly repository: RecipeRepository) {}
 
   execute: GraphNode<typeof RecipeNameGenerationState, RecipeNameGenerationContext> = async (
     state,
