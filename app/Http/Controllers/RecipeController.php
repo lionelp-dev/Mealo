@@ -2,24 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use App\Actions\Recipes\RecipeAIGenerationAction;
 use App\Actions\Recipes\RecipeDestroyAction;
-use App\Actions\Recipes\RecipeDiscoveryJobState;
 use App\Actions\Recipes\RecipeFiltersAction;
-use App\Actions\Recipes\RecipeGenerationSessionState;
 use App\Actions\Recipes\RecipeImageAIGenerationAction;
 use App\Actions\Recipes\RecipeSearchAction;
 use App\Actions\Recipes\RecipeSearchIngredientsAction;
 use App\Actions\Recipes\RecipeSearchTagsAction;
 use App\Actions\Recipes\RecipeStoreAction;
 use App\Actions\Recipes\RecipeUpdateAction;
-use App\Data\Requests\Recipe\RecipeAIGeneratedStoreRequestData;
-use App\Data\Requests\Recipe\RecipeAIGenerationRequestData;
 use App\Data\Requests\Recipe\RecipeDestroyRequestData;
-use App\Data\Requests\Recipe\RecipeDiscoveryRequestData;
-use App\Data\Requests\Recipe\RecipeEditRequestData;
 use App\Data\Requests\Recipe\RecipeFiltersRequestData;
-use App\Data\Requests\Recipe\RecipeImageAIGenerationRequestData;
 use App\Data\Requests\Recipe\RecipeSearchRequestData;
 use App\Data\Requests\Recipe\RecipeStoreRequestData;
 use App\Data\Requests\Recipe\RecipeUpdateRequestData;
@@ -29,28 +21,19 @@ use App\Data\Resources\Recipe\Entities\MealTimeResourceData;
 use App\Data\Resources\Recipe\Entities\RecipeResourceData;
 use App\Data\Resources\Recipe\Entities\TagResourceData;
 use App\Http\Controllers\Concerns\HasAuthenticatedUser;
-use App\Jobs\RecipeAIGenerationJob;
-use App\Jobs\RecipeDiscoveryJob;
 use App\Messages\Recipe\RecipeCreatedMessage;
 use App\Messages\Recipe\RecipeDeletedMessage;
-use App\Messages\Recipe\RecipeGenerationFailedMessage;
-use App\Messages\Recipe\RecipeGenerationQueuedMessage;
-use App\Messages\Recipe\RecipeImageGeneratedMessage;
-use App\Messages\Recipe\RecipeImageGenerationFailedMessage;
-use App\Messages\Recipe\RecipePrefilledMessage;
 use App\Messages\Recipe\RecipeUpdatedMessage;
 use App\Models\IngredientCategory;
 use App\Models\MealTime;
 use App\Models\Recipe;
 use App\Models\Tag;
 use Illuminate\Auth\Access\AuthorizationException;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -138,7 +121,6 @@ class RecipeController extends Controller
 
     public function edit(
         Recipe $recipe,
-        RecipeEditRequestData $formQuery,
         RecipeSearchRequestData $recipeSearchRequestData,
         RecipeSearchIngredientsAction $recipeSearchIngredientsAction,
         RecipeSearchTagsAction $recipeSearchTagsAction,
@@ -230,248 +212,5 @@ class RecipeController extends Controller
             'Content-Type' => $mimeType,
             'Cache-Control' => 'public, max-age=86400', // Cache for 1 day
         ]);
-    }
-
-    public function aiGeneration(
-        RecipeAIGenerationRequestData $recipeAIGenerationRequestData,
-        RecipeGenerationSessionState $recipeGenerationSessionState,
-        Request $request,
-    ): RedirectResponse {
-        try {
-            Gate::authorize('create', Recipe::class);
-
-            $user = $this->authenticatedUser();
-            $requestedCount = (int) ($recipeAIGenerationRequestData->context['count'] ?? 1);
-            $requestedCount = max(1, min(10, $requestedCount));
-            $selectedMealTimes = $this->selectedMealTimeSlugs($recipeAIGenerationRequestData);
-
-            if ($requestedCount < count($selectedMealTimes)) {
-                throw ValidationException::withMessages([
-                    'context.count' => __('The recipe count must be at least the number of selected meal times.'),
-                ]);
-            }
-
-            $this->assertMealTimeSlugsExist($selectedMealTimes);
-
-            foreach ($this->generationRequestsByMealTime($recipeAIGenerationRequestData, $selectedMealTimes, $requestedCount) as $generationRequest) {
-                RecipeAIGenerationJob::dispatch($user->id, $generationRequest)
-                    ->onQueue(RecipeAIGenerationJob::QUEUE);
-            }
-
-            $recipeGenerationSessionState->trackQueuedGeneration($request, $user, $requestedCount);
-
-            return back()->with('success', RecipeGenerationQueuedMessage::message());
-        } catch (ValidationException $e) {
-            throw $e;
-        } catch (\Exception $e) {
-            return back()->with('error', RecipeGenerationFailedMessage::message());
-        }
-    }
-
-    public function aiGenerationPreview(
-        RecipeAIGenerationRequestData $recipeAIGenerationRequestData,
-        RecipeAIGenerationAction $recipeAIGenerationAction,
-    ): Response|RedirectResponse {
-        try {
-            Gate::authorize('create', Recipe::class);
-
-            $recipes = $recipeAIGenerationAction->execute(
-                $this->makeRecipeAIGenerationRequest($recipeAIGenerationRequestData, null, 1),
-                false,
-            );
-
-            $recipe = $recipes[0] ?? throw new \Exception('No recipe generated from AI response.');
-
-            session()->flash('success', RecipePrefilledMessage::message());
-
-            return Inertia::render('recipe/create', [
-                'generated_recipe' => $recipe,
-            ]);
-        } catch (ValidationException $e) {
-            throw $e;
-        } catch (\Exception) {
-            return back()->with('error', RecipeGenerationFailedMessage::message());
-        }
-    }
-
-    public function discoverPool(
-        RecipeDiscoveryRequestData $recipeDiscoveryRequestData,
-        RecipeDiscoveryJobState $recipeDiscoveryJobState,
-    ): Response|RedirectResponse {
-        try {
-            Gate::authorize('create', Recipe::class);
-
-            $user = $this->authenticatedUser();
-            $discoveryId = $recipeDiscoveryJobState->queue($user->id);
-
-            RecipeDiscoveryJob::dispatch(
-                $discoveryId,
-                $user->id,
-                $recipeDiscoveryRequestData,
-            )->onQueue(RecipeDiscoveryJob::QUEUE);
-
-            return Inertia::render('recipe/index', [
-                'discovery_job' => [
-                    'id' => $discoveryId,
-                    'status' => 'queued',
-                ],
-            ]);
-        } catch (\Exception $exception) {
-            report($exception);
-
-            return back()->with('error', RecipeGenerationFailedMessage::message());
-        }
-    }
-
-    public function discoverStatus(
-        string $discoveryId,
-        RecipeDiscoveryJobState $recipeDiscoveryJobState,
-    ): JsonResponse {
-        Gate::authorize('create', Recipe::class);
-
-        $state = $recipeDiscoveryJobState->forUser($discoveryId, $this->authenticatedUser()->id);
-
-        abort_unless($state !== null, 404);
-
-        return response()->json($state);
-    }
-
-    public function discoverSave(
-        RecipeAIGeneratedStoreRequestData $recipeAIGeneratedStoreRequestData,
-        RecipeStoreAction $recipeStoreAction,
-    ): Response|RedirectResponse {
-        try {
-            Gate::authorize('create', Recipe::class);
-
-            $recipe = $recipeStoreAction->execute(
-                $this->authenticatedUser(),
-                $recipeAIGeneratedStoreRequestData,
-            );
-
-            return to_route('recipes.index', ['recipe' => $recipe->id], 303);
-        } catch (\Exception $exception) {
-            report($exception);
-
-            return back()->with('error', RecipeGenerationFailedMessage::message());
-        }
-    }
-
-    /**
-     * @return list<string>
-     */
-    private function selectedMealTimeSlugs(RecipeAIGenerationRequestData $requestData): array
-    {
-        $contextMealTimes = $requestData->context['meal_times'] ?? null;
-
-        if (is_array($contextMealTimes) && $contextMealTimes !== []) {
-            $mealTimeSlugs = array_values(array_unique(array_filter(
-                array_map(
-                    fn (string $mealTime): string => trim($mealTime),
-                    $contextMealTimes,
-                ),
-                fn (string $mealTime): bool => $mealTime !== '',
-            )));
-
-            if ($mealTimeSlugs !== []) {
-                return $mealTimeSlugs;
-            }
-        }
-
-        $legacyMealTime = $requestData->context['meal_time'] ?? null;
-
-        return is_string($legacyMealTime) && trim($legacyMealTime) !== ''
-            ? [trim($legacyMealTime)]
-            : [];
-    }
-
-    /**
-     * @param  list<string>  $mealTimeSlugs
-     */
-    private function assertMealTimeSlugsExist(array $mealTimeSlugs): void
-    {
-        if ($mealTimeSlugs === []) {
-            return;
-        }
-
-        $knownMealTimes = MealTime::query()
-            ->whereIn('slug', $mealTimeSlugs)
-            ->pluck('slug')
-            ->all();
-
-        $unknownMealTimes = array_values(array_diff($mealTimeSlugs, $knownMealTimes));
-
-        if ($unknownMealTimes !== []) {
-            throw ValidationException::withMessages([
-                'context.meal_times' => __('The selected meal time is invalid.'),
-            ]);
-        }
-    }
-
-    /**
-     * @param  list<string>  $mealTimeSlugs
-     * @return list<RecipeAIGenerationRequestData>
-     */
-    private function generationRequestsByMealTime(
-        RecipeAIGenerationRequestData $requestData,
-        array $mealTimeSlugs,
-        int $requestedCount,
-    ): array {
-        if ($mealTimeSlugs === []) {
-            return [$this->makeRecipeAIGenerationRequest($requestData, null, $requestedCount)];
-        }
-
-        $baseCount = intdiv($requestedCount, count($mealTimeSlugs));
-        $remainder = $requestedCount % count($mealTimeSlugs);
-
-        return array_map(
-            fn (string $mealTimeSlug, int $index): RecipeAIGenerationRequestData => $this->makeRecipeAIGenerationRequest(
-                $requestData,
-                $mealTimeSlug,
-                $baseCount + ($index < $remainder ? 1 : 0),
-            ),
-            $mealTimeSlugs,
-            array_keys($mealTimeSlugs),
-        );
-    }
-
-    private function makeRecipeAIGenerationRequest(
-        RecipeAIGenerationRequestData $requestData,
-        ?string $mealTimeSlug,
-        int $count,
-    ): RecipeAIGenerationRequestData {
-        return RecipeAIGenerationRequestData::validateAndCreate([
-            'prompt' => $requestData->prompt,
-            'message' => $requestData->message,
-            'context' => [
-                'meal_time' => $mealTimeSlug,
-                'count' => $count,
-            ],
-            'image_generation' => $requestData->image_generation,
-        ]);
-    }
-
-    public function aiImageGeneration(
-        RecipeImageAIGenerationRequestData $recipeImageAIGenerationRequestData,
-        RecipeImageAIGenerationAction $recipeImageAIGenerationAction,
-        Request $request,
-    ): Response|RedirectResponse {
-        try {
-            Gate::authorize('create', Recipe::class);
-
-            $prompt = $recipeImageAIGenerationRequestData->name.'with'.json_encode($recipeImageAIGenerationRequestData->ingredients);
-            $base64Image = $recipeImageAIGenerationAction->execute($prompt);
-
-            session()->flash('success', RecipeImageGeneratedMessage::message());
-
-            $component = in_array($request->header('X-Inertia-Partial-Component'), ['recipe/create', 'recipe/edit'], true)
-                ? $request->header('X-Inertia-Partial-Component')
-                : 'recipe/create';
-
-            return Inertia::render($component, [
-                'generated_image_data_url' => $base64Image,
-            ]);
-        } catch (\Exception) {
-            return back()->with('error', RecipeImageGenerationFailedMessage::message());
-        }
     }
 }

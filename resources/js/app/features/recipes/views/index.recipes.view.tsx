@@ -25,29 +25,26 @@ export function IndexRecipesView() {
     url,
     tags,
     starterRecipes,
-    recipeGeneration,
   } = useRecipesContextValue();
   const { clearSelectedRecipes, setIsMultiSelectMode } =
     useRecipesMultiSelectStore.getState();
   const recipeItems = recipes?.data ?? [];
   const discovery = useDiscoverySession(recipeItems, selectedRecipe);
-  const isGeneratingRecipes =
-    !!recipeGeneration?.generating || !!starterRecipes?.generating;
   const isGeneratingStarterRecipes = !!starterRecipes?.generating;
 
   const { start, stop } = usePoll(
     3000,
     {
-      only: ['recipes', 'starterRecipes', 'recipeGeneration'],
+      only: ['recipes', 'starterRecipes'],
       reset: ['recipes'],
     },
     { autoStart: false },
   );
 
   useEffect(() => {
-    if (isGeneratingRecipes) start();
+    if (isGeneratingStarterRecipes) start();
     else stop();
-  }, [isGeneratingRecipes, start, stop]);
+  }, [isGeneratingStarterRecipes, start, stop]);
 
   useRecipesFiltersRequest();
   useResetRecipesMultiSelectOnNavigation(url);

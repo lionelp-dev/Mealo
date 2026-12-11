@@ -23,6 +23,7 @@ server.errorHandler(() => import('#exceptions/handler'))
  * the request URL.
  */
 server.use([
+  () => import('#middleware/request_journal_middleware'),
   () => import('#middleware/force_json_response_middleware'),
   () => import('#middleware/container_bindings_middleware'),
   () => import('@adonisjs/cors/cors_middleware'),
@@ -47,4 +48,7 @@ router.use([
 export const middleware = router.named({
   auth: () => import('#middleware/auth_middleware'),
   serviceToken: () => import('#middleware/service_token_middleware'),
+  recipeGenerationRateLimit: () => import('#middleware/recipe_generation_rate_limit_middleware'),
+  recipeGenerationBudget: () => import('#middleware/recipe_generation_budget_middleware'),
+  recipeGenerationConcurrency: () => import('#middleware/recipe_generation_concurrency_middleware'),
 })

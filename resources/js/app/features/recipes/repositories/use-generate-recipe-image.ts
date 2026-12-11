@@ -11,7 +11,7 @@ export function useGenerateRecipeImage() {
     ingredients?: Array<{ name: string; quantity: number; unit: string }>,
   ) => {
     router.post(
-      recipes.aiImageGeneration.url(),
+      recipes.generateImage.url(),
       {
         name,
         ingredients: ingredients ?? null,

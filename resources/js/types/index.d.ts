@@ -52,11 +52,6 @@ export type StarterRecipes = {
   count: number;
 };
 
-export type RecipeGeneration = {
-  generating: boolean;
-  count: number;
-};
-
 export type SharedData = {
   name: string;
   quote: { message: string; author: string };
@@ -64,7 +59,6 @@ export type SharedData = {
   sidebarOpen: boolean;
   flash: Flash;
   starterRecipes: StarterRecipes | null;
-  recipeGeneration: RecipeGeneration | null;
   [key: string]: unknown;
 };
 

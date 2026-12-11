@@ -24,7 +24,7 @@ export function useGenerateRecipePreview() {
       image_generation: false,
     };
 
-    router.post(recipes.aiGenerationPreview.url(), payload, {
+    router.post(recipes.generatePreview.url(), payload, {
       only: ['generated_recipe', 'flash'],
       preserveScroll: true,
       preserveState: true,

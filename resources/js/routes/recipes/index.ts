@@ -1,176 +1,177 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
-import discover from './discover'
+import generation from './generation'
+import generated from './generated'
 /**
-* @see \App\Http\Controllers\RecipeController::aiGenerationPreview
-* @see app/Http/Controllers/RecipeController.php:271
-* @route '/recipes/ai-generation-preview'
+* @see \App\Http\Controllers\RecipeGenerationController::generatePreview
+* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @route '/recipes/generate-preview'
 */
-export const aiGenerationPreview = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: aiGenerationPreview.url(options),
+export const generatePreview = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: generatePreview.url(options),
     method: 'post',
 })
 
-aiGenerationPreview.definition = {
+generatePreview.definition = {
     methods: ["post"],
-    url: '/recipes/ai-generation-preview',
+    url: '/recipes/generate-preview',
 } satisfies RouteDefinition<["post"]>
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiGenerationPreview
-* @see app/Http/Controllers/RecipeController.php:271
-* @route '/recipes/ai-generation-preview'
+* @see \App\Http\Controllers\RecipeGenerationController::generatePreview
+* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @route '/recipes/generate-preview'
 */
-aiGenerationPreview.url = (options?: RouteQueryOptions) => {
-    return aiGenerationPreview.definition.url + queryParams(options)
+generatePreview.url = (options?: RouteQueryOptions) => {
+    return generatePreview.definition.url + queryParams(options)
 }
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiGenerationPreview
-* @see app/Http/Controllers/RecipeController.php:271
-* @route '/recipes/ai-generation-preview'
+* @see \App\Http\Controllers\RecipeGenerationController::generatePreview
+* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @route '/recipes/generate-preview'
 */
-aiGenerationPreview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: aiGenerationPreview.url(options),
+generatePreview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: generatePreview.url(options),
     method: 'post',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiGenerationPreview
-* @see app/Http/Controllers/RecipeController.php:271
-* @route '/recipes/ai-generation-preview'
+* @see \App\Http\Controllers\RecipeGenerationController::generatePreview
+* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @route '/recipes/generate-preview'
 */
-const aiGenerationPreviewForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: aiGenerationPreview.url(options),
+const generatePreviewForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: generatePreview.url(options),
     method: 'post',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiGenerationPreview
-* @see app/Http/Controllers/RecipeController.php:271
-* @route '/recipes/ai-generation-preview'
+* @see \App\Http\Controllers\RecipeGenerationController::generatePreview
+* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @route '/recipes/generate-preview'
 */
-aiGenerationPreviewForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: aiGenerationPreview.url(options),
+generatePreviewForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: generatePreview.url(options),
     method: 'post',
 })
 
-aiGenerationPreview.form = aiGenerationPreviewForm
+generatePreview.form = generatePreviewForm
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiGeneration
-* @see app/Http/Controllers/RecipeController.php:235
-* @route '/recipes/ai-generation'
+* @see \App\Http\Controllers\RecipeGenerationController::generate
+* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @route '/recipes/generate'
 */
-export const aiGeneration = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: aiGeneration.url(options),
+export const generate = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: generate.url(options),
     method: 'post',
 })
 
-aiGeneration.definition = {
+generate.definition = {
     methods: ["post"],
-    url: '/recipes/ai-generation',
+    url: '/recipes/generate',
 } satisfies RouteDefinition<["post"]>
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiGeneration
-* @see app/Http/Controllers/RecipeController.php:235
-* @route '/recipes/ai-generation'
+* @see \App\Http\Controllers\RecipeGenerationController::generate
+* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @route '/recipes/generate'
 */
-aiGeneration.url = (options?: RouteQueryOptions) => {
-    return aiGeneration.definition.url + queryParams(options)
+generate.url = (options?: RouteQueryOptions) => {
+    return generate.definition.url + queryParams(options)
 }
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiGeneration
-* @see app/Http/Controllers/RecipeController.php:235
-* @route '/recipes/ai-generation'
+* @see \App\Http\Controllers\RecipeGenerationController::generate
+* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @route '/recipes/generate'
 */
-aiGeneration.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: aiGeneration.url(options),
+generate.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: generate.url(options),
     method: 'post',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiGeneration
-* @see app/Http/Controllers/RecipeController.php:235
-* @route '/recipes/ai-generation'
+* @see \App\Http\Controllers\RecipeGenerationController::generate
+* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @route '/recipes/generate'
 */
-const aiGenerationForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: aiGeneration.url(options),
+const generateForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: generate.url(options),
     method: 'post',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiGeneration
-* @see app/Http/Controllers/RecipeController.php:235
-* @route '/recipes/ai-generation'
+* @see \App\Http\Controllers\RecipeGenerationController::generate
+* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @route '/recipes/generate'
 */
-aiGenerationForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: aiGeneration.url(options),
+generateForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: generate.url(options),
     method: 'post',
 })
 
-aiGeneration.form = aiGenerationForm
+generate.form = generateForm
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiImageGeneration
-* @see app/Http/Controllers/RecipeController.php:453
-* @route '/recipes/ai-image-generation'
+* @see \App\Http\Controllers\RecipeGenerationController::generateImage
+* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @route '/recipes/generate-image'
 */
-export const aiImageGeneration = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: aiImageGeneration.url(options),
+export const generateImage = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: generateImage.url(options),
     method: 'post',
 })
 
-aiImageGeneration.definition = {
+generateImage.definition = {
     methods: ["post"],
-    url: '/recipes/ai-image-generation',
+    url: '/recipes/generate-image',
 } satisfies RouteDefinition<["post"]>
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiImageGeneration
-* @see app/Http/Controllers/RecipeController.php:453
-* @route '/recipes/ai-image-generation'
+* @see \App\Http\Controllers\RecipeGenerationController::generateImage
+* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @route '/recipes/generate-image'
 */
-aiImageGeneration.url = (options?: RouteQueryOptions) => {
-    return aiImageGeneration.definition.url + queryParams(options)
+generateImage.url = (options?: RouteQueryOptions) => {
+    return generateImage.definition.url + queryParams(options)
 }
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiImageGeneration
-* @see app/Http/Controllers/RecipeController.php:453
-* @route '/recipes/ai-image-generation'
+* @see \App\Http\Controllers\RecipeGenerationController::generateImage
+* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @route '/recipes/generate-image'
 */
-aiImageGeneration.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: aiImageGeneration.url(options),
+generateImage.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: generateImage.url(options),
     method: 'post',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiImageGeneration
-* @see app/Http/Controllers/RecipeController.php:453
-* @route '/recipes/ai-image-generation'
+* @see \App\Http\Controllers\RecipeGenerationController::generateImage
+* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @route '/recipes/generate-image'
 */
-const aiImageGenerationForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: aiImageGeneration.url(options),
+const generateImageForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: generateImage.url(options),
     method: 'post',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeController::aiImageGeneration
-* @see app/Http/Controllers/RecipeController.php:453
-* @route '/recipes/ai-image-generation'
+* @see \App\Http\Controllers\RecipeGenerationController::generateImage
+* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @route '/recipes/generate-image'
 */
-aiImageGenerationForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: aiImageGeneration.url(options),
+generateImageForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: generateImage.url(options),
     method: 'post',
 })
 
-aiImageGeneration.form = aiImageGenerationForm
+generateImage.form = generateImageForm
 
 /**
 * @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:201
+* @see app/Http/Controllers/RecipeController.php:183
 * @route '/recipes/{recipe}/image'
 */
 export const image = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -185,7 +186,7 @@ image.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:201
+* @see app/Http/Controllers/RecipeController.php:183
 * @route '/recipes/{recipe}/image'
 */
 image.url = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions) => {
@@ -218,7 +219,7 @@ image.url = (args: { recipe: string | { id: string } } | [recipe: string | { id:
 
 /**
 * @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:201
+* @see app/Http/Controllers/RecipeController.php:183
 * @route '/recipes/{recipe}/image'
 */
 image.get = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -228,7 +229,7 @@ image.get = (args: { recipe: string | { id: string } } | [recipe: string | { id:
 
 /**
 * @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:201
+* @see app/Http/Controllers/RecipeController.php:183
 * @route '/recipes/{recipe}/image'
 */
 image.head = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -238,7 +239,7 @@ image.head = (args: { recipe: string | { id: string } } | [recipe: string | { id
 
 /**
 * @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:201
+* @see app/Http/Controllers/RecipeController.php:183
 * @route '/recipes/{recipe}/image'
 */
 const imageForm = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -248,7 +249,7 @@ const imageForm = (args: { recipe: string | { id: string } } | [recipe: string |
 
 /**
 * @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:201
+* @see app/Http/Controllers/RecipeController.php:183
 * @route '/recipes/{recipe}/image'
 */
 imageForm.get = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -258,7 +259,7 @@ imageForm.get = (args: { recipe: string | { id: string } } | [recipe: string | {
 
 /**
 * @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:201
+* @see app/Http/Controllers/RecipeController.php:183
 * @route '/recipes/{recipe}/image'
 */
 imageForm.head = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -275,7 +276,7 @@ image.form = imageForm
 
 /**
 * @see \App\Http\Controllers\RecipeController::destroy
-* @see app/Http/Controllers/RecipeController.php:187
+* @see app/Http/Controllers/RecipeController.php:169
 * @route '/recipes'
 */
 export const destroy = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -290,7 +291,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeController::destroy
-* @see app/Http/Controllers/RecipeController.php:187
+* @see app/Http/Controllers/RecipeController.php:169
 * @route '/recipes'
 */
 destroy.url = (options?: RouteQueryOptions) => {
@@ -299,7 +300,7 @@ destroy.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RecipeController::destroy
-* @see app/Http/Controllers/RecipeController.php:187
+* @see app/Http/Controllers/RecipeController.php:169
 * @route '/recipes'
 */
 destroy.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -309,7 +310,7 @@ destroy.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
 
 /**
 * @see \App\Http\Controllers\RecipeController::destroy
-* @see app/Http/Controllers/RecipeController.php:187
+* @see app/Http/Controllers/RecipeController.php:169
 * @route '/recipes'
 */
 const destroyForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -324,7 +325,7 @@ const destroyForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> =
 
 /**
 * @see \App\Http\Controllers\RecipeController::destroy
-* @see app/Http/Controllers/RecipeController.php:187
+* @see app/Http/Controllers/RecipeController.php:169
 * @route '/recipes'
 */
 destroyForm.delete = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -341,7 +342,7 @@ destroy.form = destroyForm
 
 /**
 * @see \App\Http\Controllers\RecipeController::index
-* @see app/Http/Controllers/RecipeController.php:61
+* @see app/Http/Controllers/RecipeController.php:44
 * @route '/recipes'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -356,7 +357,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeController::index
-* @see app/Http/Controllers/RecipeController.php:61
+* @see app/Http/Controllers/RecipeController.php:44
 * @route '/recipes'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -365,7 +366,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RecipeController::index
-* @see app/Http/Controllers/RecipeController.php:61
+* @see app/Http/Controllers/RecipeController.php:44
 * @route '/recipes'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -375,7 +376,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\RecipeController::index
-* @see app/Http/Controllers/RecipeController.php:61
+* @see app/Http/Controllers/RecipeController.php:44
 * @route '/recipes'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -385,7 +386,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\RecipeController::index
-* @see app/Http/Controllers/RecipeController.php:61
+* @see app/Http/Controllers/RecipeController.php:44
 * @route '/recipes'
 */
 const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -395,7 +396,7 @@ const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\RecipeController::index
-* @see app/Http/Controllers/RecipeController.php:61
+* @see app/Http/Controllers/RecipeController.php:44
 * @route '/recipes'
 */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -405,7 +406,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\RecipeController::index
-* @see app/Http/Controllers/RecipeController.php:61
+* @see app/Http/Controllers/RecipeController.php:44
 * @route '/recipes'
 */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -422,7 +423,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\RecipeController::create
-* @see app/Http/Controllers/RecipeController.php:102
+* @see app/Http/Controllers/RecipeController.php:85
 * @route '/recipes/create'
 */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -437,7 +438,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeController::create
-* @see app/Http/Controllers/RecipeController.php:102
+* @see app/Http/Controllers/RecipeController.php:85
 * @route '/recipes/create'
 */
 create.url = (options?: RouteQueryOptions) => {
@@ -446,7 +447,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RecipeController::create
-* @see app/Http/Controllers/RecipeController.php:102
+* @see app/Http/Controllers/RecipeController.php:85
 * @route '/recipes/create'
 */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -456,7 +457,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\RecipeController::create
-* @see app/Http/Controllers/RecipeController.php:102
+* @see app/Http/Controllers/RecipeController.php:85
 * @route '/recipes/create'
 */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -466,7 +467,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\RecipeController::create
-* @see app/Http/Controllers/RecipeController.php:102
+* @see app/Http/Controllers/RecipeController.php:85
 * @route '/recipes/create'
 */
 const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -476,7 +477,7 @@ const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\RecipeController::create
-* @see app/Http/Controllers/RecipeController.php:102
+* @see app/Http/Controllers/RecipeController.php:85
 * @route '/recipes/create'
 */
 createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -486,7 +487,7 @@ createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\RecipeController::create
-* @see app/Http/Controllers/RecipeController.php:102
+* @see app/Http/Controllers/RecipeController.php:85
 * @route '/recipes/create'
 */
 createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -503,7 +504,7 @@ create.form = createForm
 
 /**
 * @see \App\Http\Controllers\RecipeController::store
-* @see app/Http/Controllers/RecipeController.php:123
+* @see app/Http/Controllers/RecipeController.php:106
 * @route '/recipes'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -518,7 +519,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeController::store
-* @see app/Http/Controllers/RecipeController.php:123
+* @see app/Http/Controllers/RecipeController.php:106
 * @route '/recipes'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -527,7 +528,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RecipeController::store
-* @see app/Http/Controllers/RecipeController.php:123
+* @see app/Http/Controllers/RecipeController.php:106
 * @route '/recipes'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -537,7 +538,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\RecipeController::store
-* @see app/Http/Controllers/RecipeController.php:123
+* @see app/Http/Controllers/RecipeController.php:106
 * @route '/recipes'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -547,7 +548,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\RecipeController::store
-* @see app/Http/Controllers/RecipeController.php:123
+* @see app/Http/Controllers/RecipeController.php:106
 * @route '/recipes'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -559,7 +560,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\RecipeController::edit
-* @see app/Http/Controllers/RecipeController.php:139
+* @see app/Http/Controllers/RecipeController.php:122
 * @route '/recipes/{recipe}/edit'
 */
 export const edit = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -574,7 +575,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeController::edit
-* @see app/Http/Controllers/RecipeController.php:139
+* @see app/Http/Controllers/RecipeController.php:122
 * @route '/recipes/{recipe}/edit'
 */
 edit.url = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions) => {
@@ -607,7 +608,7 @@ edit.url = (args: { recipe: string | { id: string } } | [recipe: string | { id: 
 
 /**
 * @see \App\Http\Controllers\RecipeController::edit
-* @see app/Http/Controllers/RecipeController.php:139
+* @see app/Http/Controllers/RecipeController.php:122
 * @route '/recipes/{recipe}/edit'
 */
 edit.get = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -617,7 +618,7 @@ edit.get = (args: { recipe: string | { id: string } } | [recipe: string | { id: 
 
 /**
 * @see \App\Http\Controllers\RecipeController::edit
-* @see app/Http/Controllers/RecipeController.php:139
+* @see app/Http/Controllers/RecipeController.php:122
 * @route '/recipes/{recipe}/edit'
 */
 edit.head = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -627,7 +628,7 @@ edit.head = (args: { recipe: string | { id: string } } | [recipe: string | { id:
 
 /**
 * @see \App\Http\Controllers\RecipeController::edit
-* @see app/Http/Controllers/RecipeController.php:139
+* @see app/Http/Controllers/RecipeController.php:122
 * @route '/recipes/{recipe}/edit'
 */
 const editForm = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -637,7 +638,7 @@ const editForm = (args: { recipe: string | { id: string } } | [recipe: string | 
 
 /**
 * @see \App\Http\Controllers\RecipeController::edit
-* @see app/Http/Controllers/RecipeController.php:139
+* @see app/Http/Controllers/RecipeController.php:122
 * @route '/recipes/{recipe}/edit'
 */
 editForm.get = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -647,7 +648,7 @@ editForm.get = (args: { recipe: string | { id: string } } | [recipe: string | { 
 
 /**
 * @see \App\Http\Controllers\RecipeController::edit
-* @see app/Http/Controllers/RecipeController.php:139
+* @see app/Http/Controllers/RecipeController.php:122
 * @route '/recipes/{recipe}/edit'
 */
 editForm.head = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -664,7 +665,7 @@ edit.form = editForm
 
 /**
 * @see \App\Http\Controllers\RecipeController::update
-* @see app/Http/Controllers/RecipeController.php:167
+* @see app/Http/Controllers/RecipeController.php:149
 * @route '/recipes/{recipe}'
 */
 export const update = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -679,7 +680,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeController::update
-* @see app/Http/Controllers/RecipeController.php:167
+* @see app/Http/Controllers/RecipeController.php:149
 * @route '/recipes/{recipe}'
 */
 update.url = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions) => {
@@ -712,7 +713,7 @@ update.url = (args: { recipe: string | { id: string } } | [recipe: string | { id
 
 /**
 * @see \App\Http\Controllers\RecipeController::update
-* @see app/Http/Controllers/RecipeController.php:167
+* @see app/Http/Controllers/RecipeController.php:149
 * @route '/recipes/{recipe}'
 */
 update.put = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -722,7 +723,7 @@ update.put = (args: { recipe: string | { id: string } } | [recipe: string | { id
 
 /**
 * @see \App\Http\Controllers\RecipeController::update
-* @see app/Http/Controllers/RecipeController.php:167
+* @see app/Http/Controllers/RecipeController.php:149
 * @route '/recipes/{recipe}'
 */
 update.patch = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -732,7 +733,7 @@ update.patch = (args: { recipe: string | { id: string } } | [recipe: string | { 
 
 /**
 * @see \App\Http\Controllers\RecipeController::update
-* @see app/Http/Controllers/RecipeController.php:167
+* @see app/Http/Controllers/RecipeController.php:149
 * @route '/recipes/{recipe}'
 */
 const updateForm = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -747,7 +748,7 @@ const updateForm = (args: { recipe: string | { id: string } } | [recipe: string 
 
 /**
 * @see \App\Http\Controllers\RecipeController::update
-* @see app/Http/Controllers/RecipeController.php:167
+* @see app/Http/Controllers/RecipeController.php:149
 * @route '/recipes/{recipe}'
 */
 updateForm.put = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -762,7 +763,7 @@ updateForm.put = (args: { recipe: string | { id: string } } | [recipe: string | 
 
 /**
 * @see \App\Http\Controllers\RecipeController::update
-* @see app/Http/Controllers/RecipeController.php:167
+* @see app/Http/Controllers/RecipeController.php:149
 * @route '/recipes/{recipe}'
 */
 updateForm.patch = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -778,10 +779,11 @@ updateForm.patch = (args: { recipe: string | { id: string } } | [recipe: string 
 update.form = updateForm
 
 const recipes = {
-    aiGenerationPreview: Object.assign(aiGenerationPreview, aiGenerationPreview),
-    aiGeneration: Object.assign(aiGeneration, aiGeneration),
-    discover: Object.assign(discover, discover),
-    aiImageGeneration: Object.assign(aiImageGeneration, aiImageGeneration),
+    generatePreview: Object.assign(generatePreview, generatePreview),
+    generate: Object.assign(generate, generate),
+    generation: Object.assign(generation, generation),
+    generated: Object.assign(generated, generated),
+    generateImage: Object.assign(generateImage, generateImage),
     image: Object.assign(image, image),
     destroy: Object.assign(destroy, destroy),
     index: Object.assign(index, index),

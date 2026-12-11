@@ -16,7 +16,7 @@ describe('RecipeDiscoverySave', function () {
 
         $this->actingAs($this->user)
             ->from(route('recipes.index'))
-            ->post(route('recipes.discover.save'), $this->recipeStoreRequestData->transform())
+            ->post(route('recipes.generated.store'), $this->recipeStoreRequestData->transform())
             ->assertRedirect(route('recipes.index'))
             ->assertSessionHas('error', RecipeGenerationFailedMessage::message());
     });

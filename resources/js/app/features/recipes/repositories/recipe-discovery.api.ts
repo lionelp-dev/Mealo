@@ -1,5 +1,7 @@
 import type { DiscoveryPool, DiscoveredRecipe } from '../types/discovery';
-import discover from '@/routes/recipes/discover';
+import recipes from '@/routes/recipes';
+import generation from '@/routes/recipes/generation';
+import generated from '@/routes/recipes/generated';
 import { router } from '@inertiajs/react';
 import { z } from 'zod';
 
@@ -73,7 +75,7 @@ export function requestDiscoveryJob(
     onError: (message: string) => void;
   },
 ) {
-  router.post(discover.pool.url(), payload, {
+  router.post(recipes.generate.url(), payload, {
     async: true,
     preserveUrl: true,
     preserveState: true,
@@ -99,7 +101,7 @@ export async function fetchDiscoveryJobStatus(
   jobId: string,
   signal: AbortSignal,
 ): Promise<DiscoveryJobStatus> {
-  const response = await fetch(discover.status.url(jobId), {
+  const response = await fetch(generation.status.url(jobId), {
     headers: { Accept: 'application/json' },
     signal,
   });
@@ -120,7 +122,7 @@ export function saveDiscoveredRecipe(
   void image_generation_failed;
 
   router.post(
-    discover.save.url(),
+    generated.store.url(),
     { ...recipeToSave, image: null },
     {
       preserveState: true,

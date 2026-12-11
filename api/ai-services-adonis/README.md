@@ -1,18 +1,90 @@
-# API de découverte de recettes
+Une API REST développée avec AdonisJS, dédiée à la génération de recettes et de leurs visuels par intelligence artificielle. Elle s’appuie sur LangChain pour interagir avec des modèles d’IA et sur LangGraph pour orchestrer les traitements nécessaires à la déduplication des recettes ainsi qu’à la génération simultanée de plusieurs recettes et de leurs visuels. Elle permet également d’alimenter d’autres applications grâce à une bibliothèque de recettes préalablement générées, utilisable sans clé API OpenRouter.
 
-Le mode choisit comment obtenir les recettes. La base correspondante est sélectionnée automatiquement :
+### Fonctionnalités principales
 
-| Usage            | Base utilisée          | Fonctionnement                                                           | Clé IA      | `owner_id`  |
-| ---------------- | ---------------------- | ------------------------------------------------------------------------ | ----------- | ----------- |
-| API `generate`   | Application cliente    | Génère avec l’IA et vérifie les noms parmi les recettes de l’utilisateur | Requise     | Obligatoire |
-| API `read`       | Bibliothèque technique | Retourne des recettes existantes, sans génération IA                     | Non requise | Non requis  |
-| Commande de seed | Bibliothèque technique | Génère, déduplique et enregistre les recettes                            | Requise     | Aucun       |
+- Génération de lots de recettes et de leurs visuels par IA.
+- Orchestration et parallélisation des traitements avec LangGraph, Node.js.
+- Déduplication des recettes à partir des données de l’application cliente.
+- Bibliothèque de recettes fournie pour alimenter et tester d’autres applications sans clé OpenRouter.
+- Génération et renouvellement de la bibliothèque via une commande CLI.
 
-L’API n’enregistre jamais les recettes générées. Seule la commande de seed remplit la bibliothèque. Il n’existe pas de mode API de génération sur la bibliothèque, ni de variable `RECIPE_DATABASE`.
+### Architecture du service
 
-## Installation
+```mermaid
+%%{init: {"flowchart": {"curve": "basis", "nodeSpacing": 35, "rankSpacing": 45, "wrappingWidth": 300}}}%%
+flowchart LR
+    API["API REST<br/>AdonisJS · NodeJs"]
+    Generate["Génération IA <br> Orchestration et traitements concurrents <br> LangGraph · LangChain · OpenRouter"]
+    Read["Lecture aléatoire<br/>Sans IA"]
+    Response["Réponse JSON<br/>Recettes et images"]
+    BookDB[("Bibliothèque SQLite")]
+    AppDB[("Base applicative")]
+    Seed["Seed bibliothèque<br/>CLI"]
 
-Prérequis : Node.js 24.20 ou supérieur et pnpm 10.28.1 pour installer les dépendances.
+    API ==>|"generate"| Generate
+    API ==>|"read"| Read
+    Generate ==> Response
+    Read ==> Response
+
+    Generate -.->|"Déduplication des recettes utilisateur"| AppDB
+    Read -.->|"Lecture"| BookDB
+    Seed -.->|"Appel"| Generate
+    Generate -.->|"Déduplication des recettes bibliothèque"| BookDB
+    Seed -.->|"Recrée et remplit"| BookDB
+
+    classDef boundary fill:#dbeafe,stroke:#2563eb,color:#172554,stroke-width:2px
+    classDef processing fill:#f0fdf4,stroke:#16a34a,color:#14532d
+    classDef infrastructure fill:#f1f5f9,stroke:#64748b,color:#334155
+    class Request,Response,AppDB boundary
+    class API,Generate,Read,BookDB,Seed infrastructure
+```
+
+### Performances et optimisations
+
+_Mesures indicatives, variables selon les modèles et les conditions d'exécution._
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Génération parallèle</th>
+      <th scope="col">1 recette et son image</th>
+      <th scope="col">20 recettes et leurs visuels</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Temps total traitement</td>
+      <td>Environ <strong>14 secondes</strong> (13957ms)</td>
+      <td>Environ <strong>21 secondes</strong> (20566ms)</td>
+    </tr>
+    <tr>
+        <td>Coût total textes</td>
+        <td>0,0004 $</td>
+      <td>0.009 $</td>
+    </tr>
+    <tr>
+        <td>Coût total visuels</td>
+        <td>0,004 $</td>
+      <td>0.071 $</td>
+    </tr>
+
+  </tbody>
+</table>
+
+---
+
+## Installation et utilisation
+
+### Prérequis
+
+- Node.js 24 ou supérieur.
+- pnpm 10.28.1, la version déclarée dans `package.json`.
+- `openssl` pour générer le jeton d’authentification.
+- `curl` pour exécuter l’exemple de requête.
+
+### Installation et démarrage
+
+Le projet est configuré par défaut pour utiliser une bibliothèque de recettes déjà alimentée, permettant de tester l'API sans clé OpenRouter.
 
 ```bash
 pnpm install
@@ -20,24 +92,91 @@ cp .env.example .env
 node ace generate:key
 ```
 
-Le fichier d’exemple sélectionne `read`. Pour servir des recettes, il faut d’abord remplir la bibliothèque avec le seed ou disposer d’une bibliothèque existante.
+Générez un jeton d'authentification :
 
-## Mode generate : générer pour votre application
+```bash
+openssl rand -hex 32
+```
+
+Renseignez sa valeur dans `SERVICE_TOKEN` dans le fichier `.env`, puis démarrez le serveur :
+
+```bash
+pnpm dev
+```
+
+Conservez ce jeton confidentiel et ne le versionnez pas.
+
+### Première requête
+
+```bash
+curl -X POST http://127.0.0.1:3333/recipes/generate \
+  -H 'Authorization: Bearer VOTRE_SERVICE_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{"prompt":"Je cherche un repas léger et savoureux."}'
+```
+
+Remplacez `VOTRE_SERVICE_TOKEN` par le jeton renseigné dans votre fichier `.env`.
+
+L'API retourne un lot de recettes et leurs visuels, sélectionnés aléatoirement dans la bibliothèque fournie.
+
+---
+
+## Configuration des modes de découverte
+
+| Mode                             | Fonctionnement                                 | Clé OpenRouter |
+| -------------------------------- | ---------------------------------------------- | -------------- |
+| `RECIPE_DISCOVERY_MODE=read`     | Simulation à partir de recettes existantes     | Non requise    |
+| `RECIPE_DISCOVERY_MODE=generate` | Génération IA et déduplication par utilisateur | Requise        |
+
+Le changement de mode nécessite un redémarrage du serveur.
+
+### Découverte sans IA — `read`
+
+Retourne des recettes aléatoires issues de la bibliothèque fournie, sans clé OpenRouter ni connexion à la base de l'application cliente.
 
 ```dotenv
-RECIPE_DISCOVERY_MODE=generate
+RECIPE_GENERATION_MODE=read
+RECIPE_BOOK_SQLITE_DB=tmp/recipe_book.sqlite
+```
+
+#### Renouveler la bibliothèque de recettes
+
+Pour générer de nouvelles recettes et leurs visuels, gardez `RECIPE_GENERATION_MODE=read` et renseignez votre clé OpenRouter :
+
+```dotenv
 OPENROUTER_API_KEY=...
-# En développement : chemin vers la base existante de votre application
+```
+
+Puis lancez :
+
+```bash
+node ace recipes:seed-book
+```
+
+**Attention : cette commande supprime et reconstruit intégralement la bibliothèque existante.** Arrêtez les processus qui l'utilisent avant l'opération, puis redémarrez-les.
+
+La bibliothèque doit rester distincte de la base de données de l'application cliente.
+
+### Découverte par IA — `generate`
+
+Génère des recettes et leurs visuels à partir d'une demande utilisateur. La base de l'application cliente est consultée pour dédupliquer les noms des recettes par utilisateur.
+
+La table `recipes` doit contenir les colonnes `name` et `user_id`. L'API n'enregistre pas les recettes générées : leur persistance reste à la charge de l'application cliente.
+
+#### Environnement de développement — SQLite
+
+```dotenv
+RECIPE_GENERATION_MODE=generate
+OPENROUTER_API_KEY=...
 SQLITE_DB=../Mealo/database/database.sqlite
 ```
 
-Chaque demande doit fournir un `owner_id` strictement positif. L’IA génère les recettes et leurs images ; les noms sont vérifiés dans la base de l’application, uniquement parmi les recettes appartenant à cet utilisateur.
-
-La connexion s’appelle `application`. Elle utilise SQLite en développement, PostgreSQL en production et en test. La base doit contenir une table `recipes` avec les colonnes `name` et `user_id`. Mealo est compatible avec ce schéma ; une autre application peut également l’utiliser.
-
-Hors développement, configurez les variables suivantes avec un compte PostgreSQL en lecture seule :
+#### Environnements de production et de test — PostgreSQL
 
 ```dotenv
+RECIPE_GENERATION_MODE=generate
+OPENROUTER_API_KEY=...
+
 DB_HOST=127.0.0.1
 DB_PORT=5432
 DB_DATABASE=laravel
@@ -47,82 +186,46 @@ DB_SSL=true
 DB_SSL_REJECT_UNAUTHORIZED=true
 ```
 
-`DB_HOST`, `DB_DATABASE`, `DB_USERNAME` et `DB_PASSWORD` sont obligatoires pour ce mode hors développement. Le port vaut `5432` par défaut. SSL est facultatif et la vérification des certificats est activée par défaut lorsqu’il est utilisé.
+Utilisez un compte PostgreSQL en lecture seule. N'exécutez aucune migration sur la base de l'application cliente.
 
-## Mode read : consulter la bibliothèque
+---
 
-```dotenv
-RECIPE_DISCOVERY_MODE=read
-RECIPE_BOOK_SQLITE_DB=tmp/recipe_book.sqlite
+## Référence API
+
+Toutes les routes internes nécessitent une authentification :
+
+```http
+Authorization: Bearer <SERVICE_TOKEN>
 ```
 
-La connexion `recipe_book` utilise une base SQLite technique séparée de celle de l’application cliente. Elle ne contient pas de propriétaire ni d’utilisateur technique : toutes ses recettes sont partagées.
+### `POST /recipes/generate`
 
-Ce mode retourne un lot de recettes aléatoires avec leurs images. Il ne nécessite ni clé IA ni connexion à la base de l’application. Les images stockées sous forme d’URL peuvent nécessiter un téléchargement ; les images enregistrées par le seed sont intégrées dans la base.
+Retourne un lot de recettes selon le mode configuré.
 
-Le choix du mode nécessite un redémarrage du serveur. Aucun basculement automatique entre lecture et génération n’a lieu.
+| Paramètre  | `generate`                             | `read`                   |
+| ---------- | -------------------------------------- | ------------------------ |
+| `prompt`   | Obligatoire                            | Obligatoire, mais ignoré |
+| `user_id` | Entier strictement positif obligatoire | Non requis               |
 
-## Seed : remplir la bibliothèque technique
-
-Configurer `RECIPE_BOOK_SQLITE_DB` et `OPENROUTER_API_KEY`, puis lancer :
-
-```bash
-node ace recipes:seed-book
-```
-
-La commande sélectionne elle-même la connexion `recipe_book`, quel que soit le mode API configuré. Elle n’exige pas les paramètres de connexion à l’application cliente et n’utilise aucun `owner_id`.
-
-Elle reconstruit entièrement la bibliothèque : suppression du fichier courant, migrations, initialisation des catégories et moments de repas, puis génération de cinq lots. Chaque lot est enregistré avant le suivant ; les noms sont dédupliqués globalement contre les recettes déjà présentes et au sein du lot courant. En cas d’échec, la bibliothèque peut être incomplète et devra être régénérée.
-
-La base technique doit être distincte de celle de l’application. Arrêtez les processus qui la consultent avant sa reconstruction et redémarrez-les après le seed.
-
-L’ancienne commande `node ace recipes:catalog-seed` reste disponible comme alias.
-
-## Schéma de la bibliothèque en développement
-
-Le schéma initial de la bibliothèque ne contient pas de colonne `user_id`. Toutes les recettes y sont partagées et la déduplication y est globale. Une base déjà créée conserve son ancien schéma jusqu’à sa reconstruction par la commande de seed, qui remplace le fichier et recrée le schéma courant.
-
-Ne lancez pas de migrations sur la connexion `application` : son `user_id` reste nécessaire à la déduplication par utilisateur.
-
-Les variables sont désormais nommées selon leur rôle : `SQLITE_DB` pour la base SQLite de l’application, `RECIPE_BOOK_SQLITE_DB` pour la bibliothèque technique et `DB_*` pour PostgreSQL. Renommer une variable ne déplace pas sa base : recopiez les anciennes valeurs dans les nouvelles clés. L’ancien mode `mealo` devient `generate` et `catalog` devient `read`.
-
-## Configuration commune
-
-| Variable                      | Rôle                                                                        |
-| ----------------------------- | --------------------------------------------------------------------------- |
-| `APP_KEY`                     | Clé cryptographique AdonisJS, créée par `node ace generate:key`             |
-| `SERVICE_TOKEN`               | Jeton d’accès aux routes `/internal/*`                                      |
-| `RECIPE_DISCOVERY_MODE`       | `generate` ou `read`                                                        |
-| `SQLITE_DB`                   | Chemin de la base de l’application en développement, requis pour `generate` |
-| `RECIPE_BOOK_SQLITE_DB`       | Chemin de la base technique, requis pour `read` et le seed                  |
-| `OPENROUTER_API_KEY`          | Clé du fournisseur IA actuel, requise pour `generate` et le seed            |
-| `RECIPE_DISCOVERY_BATCH_SIZE` | Nombre de recettes demandé par lot                                          |
-
-Les chemins SQLite sont relatifs à la racine de l’application, ou absolus. Le serveur valide les prérequis de son mode au démarrage ; la commande de seed valide ses propres prérequis.
-
-## API
-
-Toutes les routes internes exigent `Authorization: Bearer <SERVICE_TOKEN>`.
-
-### POST /internal/recipes/discover
-
-Exemple en mode `generate` :
+#### Requête avec génération IA
 
 ```bash
-curl -X POST http://127.0.0.1:3333/internal/recipes/discover \
-  -H 'Authorization: Bearer change-me' \
+curl -X POST http://127.0.0.1:3333/recipes/generate \
+  -H 'Authorization: Bearer VOTRE_SERVICE_TOKEN' \
   -H 'Content-Type: application/json' \
-  -d '{"owner_id":42,"prompt":"Je cherche un repas léger et savoureux."}'
+  -d '{
+    "user_id": 1,
+    "prompt": "Je cherche un repas léger et savoureux."
+  }'
 ```
 
-En mode `read`, envoyer seulement `prompt`. Il reste obligatoire pour conserver le contrat HTTP, mais la lecture est aléatoire : ni `prompt` ni `selected_meal_times` ne filtrent actuellement la bibliothèque.
-
-Une génération API n’étant pas enregistrée, elle peut être proposée à nouveau si l’application cliente n’a pas sauvegardé la recette. La déduplication compare les noms normalisés, pas la similarité des ingrédients ou des préparations.
-
-Pour générer un jeton de service :
+#### Requête sans génération IA
 
 ```bash
-openssl rand -hex 32
+curl -X POST http://127.0.0.1:3333/recipes/generate \
+  -H 'Authorization: Bearer VOTRE_SERVICE_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "prompt": "Je cherche un repas léger et savoureux."
+  }'
 ```
-
-Copier sa valeur dans `SERVICE_TOKEN` sans la versionner.

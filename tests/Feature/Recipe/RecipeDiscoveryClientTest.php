@@ -21,15 +21,6 @@ describe('RecipeDiscoveryClient', function () {
                 'failedRecipeCount' => 0,
             ]),
         ]);
-        $mealTimeCatalog = MealTime::query()
-            ->orderBy('id')
-            ->get(['id', 'slug'])
-            ->map(fn (MealTime $mealTime): array => [
-                'id' => $mealTime->id,
-                'slug' => $mealTime->slug,
-            ])
-            ->all();
-
         app(RecipeAIClient::class)->discover(
             RecipeDiscoveryRequestData::validateAndCreate([
                 'prompt' => 'Quelque chose de léger',
@@ -38,10 +29,10 @@ describe('RecipeDiscoveryClient', function () {
             $this->user,
         );
 
-        Http::assertSent(function (Request $request) use ($mealTime, $mealTimeCatalog): bool {
+        Http::assertSent(function (Request $request) use ($mealTime): bool {
             return $request->url() === 'https://ai.test/internal/recipes/discover'
+                && $request['user_id'] === $this->user->id
                 && $request['prompt'] === 'Quelque chose de léger'
-                && $request['meal_times'] === $mealTimeCatalog
                 && $request['selected_meal_times'] === [$mealTime->slug];
         });
     });

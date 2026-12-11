@@ -4,8 +4,6 @@ namespace App\Clients\Ai;
 
 use App\Data\Requests\Recipe\RecipeAIGenerationRequestData;
 use App\Data\Requests\Recipe\RecipeDiscoveryRequestData;
-use App\Models\IngredientCategory;
-use App\Models\MealTime;
 use App\Models\User;
 use RuntimeException;
 use UnexpectedValueException;
@@ -50,28 +48,9 @@ final class RecipeAIClient
      */
     public function discover(RecipeDiscoveryRequestData $payload, User $user): array
     {
-        $mealTimeCatalog = MealTime::query()
-            ->orderBy('id')
-            ->get(['id', 'slug'])
-            ->map(fn (MealTime $mealTime): array => [
-                'id' => $mealTime->id,
-                'slug' => $mealTime->slug,
-            ])
-            ->all();
-
         $response = $this->http->post('/internal/recipes/discover', [
-            'owner_id' => $user->id,
+            'user_id' => $user->id,
             'prompt' => $payload->prompt,
-            'ingredient_categories' => IngredientCategory::query()
-                ->orderBy('id')
-                ->get(['id', 'slug', 'name'])
-                ->map(fn (IngredientCategory $category): array => [
-                    'id' => $category->id,
-                    'slug' => $category->slug,
-                    'name' => $category->name,
-                ])
-                ->all(),
-            'meal_times' => $mealTimeCatalog,
             'selected_meal_times' => $payload->meal_times,
         ], 180);
 

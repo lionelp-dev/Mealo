@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use App\Actions\Recipes\RecipeGenerateStarterPackAction;
-use App\Actions\Recipes\RecipeGenerationSessionState;
 use App\Models\MealTime;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -48,7 +47,6 @@ class HandleInertiaRequests extends Middleware
         $author = is_string($author) ? $author : '';
 
         $user = $request->user();
-        $recipeGenerationSessionState = app(RecipeGenerationSessionState::class);
 
         return [
             ...parent::share($request),
@@ -99,12 +97,7 @@ class HandleInertiaRequests extends Middleware
 
                 return ['generating' => true, 'count' => $remainingStarterRecipesCount];
             },
-            'recipeGeneration' => fn (): ?array => $recipeGenerationSessionState->toInertiaProp(
-                $request,
-                $user instanceof User ? $user : null,
-            ),
             'generated_image_data_url' => fn () => $request->session()->get('generated_image_data_url'),
-            'show_recipe_ai_generation_modal' => fn () => $request->session()->get('show_recipe_ai_generation_modal'),
             'flash' => [
                 'message' => fn () => $request->session()->get('message'),
                 'success' => fn () => $request->session()->get('success'),

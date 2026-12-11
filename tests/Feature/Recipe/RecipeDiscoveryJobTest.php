@@ -14,7 +14,7 @@ describe('RecipeDiscoveryJob', function () {
     test('queues recipe discovery and immediately returns a job identifier', function () {
         /** @var \Tests\TestCase $this */
         $this->actingAs($this->user)
-            ->post(route('recipes.discover.pool'), [
+            ->post(route('recipes.generate'), [
                 'prompt' => 'Un dîner végétarien rapide',
                 'meal_times' => ['diner', 'snack'],
             ])
@@ -40,12 +40,12 @@ describe('RecipeDiscoveryJob', function () {
         $otherUser = User::factory()->create();
 
         $this->actingAs($this->user)
-            ->getJson(route('recipes.discover.status', $discoveryId))
+            ->getJson(route('recipes.generation.status', $discoveryId))
             ->assertOk()
             ->assertExactJson(['status' => 'queued']);
 
         $this->actingAs($otherUser)
-            ->getJson(route('recipes.discover.status', $discoveryId))
+            ->getJson(route('recipes.generation.status', $discoveryId))
             ->assertNotFound();
     });
 

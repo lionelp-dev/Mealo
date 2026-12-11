@@ -161,9 +161,6 @@ export type RecipeAIPromptResourceData = {
 export type RecipeDestroyRequestData = {
   ids: Array<string>;
 };
-export type RecipeEditRequestData = {
-  show_recipe_ai_generation_modal?: boolean;
-};
 export type RecipeFiltersRequestData = {
   tags?: Array<number> | null;
   meal_times?: Array<number> | null;
