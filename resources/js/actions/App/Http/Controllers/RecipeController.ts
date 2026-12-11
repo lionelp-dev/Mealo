@@ -1,176 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
-* @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:183
-* @route '/recipes/{recipe}/image'
-*/
-export const image = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: image.url(args, options),
-    method: 'get',
-})
-
-image.definition = {
-    methods: ["get","head"],
-    url: '/recipes/{recipe}/image',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:183
-* @route '/recipes/{recipe}/image'
-*/
-image.url = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions) => {
-    if (typeof args === 'string' || typeof args === 'number') {
-        args = { recipe: args }
-    }
-
-    if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
-        args = { recipe: args.id }
-    }
-
-    if (Array.isArray(args)) {
-        args = {
-            recipe: args[0],
-        }
-    }
-
-    args = applyUrlDefaults(args)
-
-    const parsedArgs = {
-        recipe: typeof args.recipe === 'object'
-        ? args.recipe.id
-        : args.recipe,
-    }
-
-    return image.definition.url
-            .replace('{recipe}', parsedArgs.recipe.toString())
-            .replace(/\/+$/, '') + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:183
-* @route '/recipes/{recipe}/image'
-*/
-image.get = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: image.url(args, options),
-    method: 'get',
-})
-
-/**
-* @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:183
-* @route '/recipes/{recipe}/image'
-*/
-image.head = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: image.url(args, options),
-    method: 'head',
-})
-
-/**
-* @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:183
-* @route '/recipes/{recipe}/image'
-*/
-const imageForm = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: image.url(args, options),
-    method: 'get',
-})
-
-/**
-* @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:183
-* @route '/recipes/{recipe}/image'
-*/
-imageForm.get = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: image.url(args, options),
-    method: 'get',
-})
-
-/**
-* @see \App\Http\Controllers\RecipeController::image
-* @see app/Http/Controllers/RecipeController.php:183
-* @route '/recipes/{recipe}/image'
-*/
-imageForm.head = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: image.url(args, {
-        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-            _method: 'HEAD',
-            ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
-    }),
-    method: 'get',
-})
-
-image.form = imageForm
-
-/**
-* @see \App\Http\Controllers\RecipeController::destroy
-* @see app/Http/Controllers/RecipeController.php:169
-* @route '/recipes'
-*/
-export const destroy = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
-    url: destroy.url(options),
-    method: 'delete',
-})
-
-destroy.definition = {
-    methods: ["delete"],
-    url: '/recipes',
-} satisfies RouteDefinition<["delete"]>
-
-/**
-* @see \App\Http\Controllers\RecipeController::destroy
-* @see app/Http/Controllers/RecipeController.php:169
-* @route '/recipes'
-*/
-destroy.url = (options?: RouteQueryOptions) => {
-    return destroy.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\RecipeController::destroy
-* @see app/Http/Controllers/RecipeController.php:169
-* @route '/recipes'
-*/
-destroy.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
-    url: destroy.url(options),
-    method: 'delete',
-})
-
-/**
-* @see \App\Http\Controllers\RecipeController::destroy
-* @see app/Http/Controllers/RecipeController.php:169
-* @route '/recipes'
-*/
-const destroyForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: destroy.url({
-        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-            _method: 'DELETE',
-            ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
-    }),
-    method: 'post',
-})
-
-/**
-* @see \App\Http\Controllers\RecipeController::destroy
-* @see app/Http/Controllers/RecipeController.php:169
-* @route '/recipes'
-*/
-destroyForm.delete = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: destroy.url({
-        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-            _method: 'DELETE',
-            ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
-    }),
-    method: 'post',
-})
-
-destroy.form = destroyForm
-
-/**
 * @see \App\Http\Controllers\RecipeController::index
 * @see app/Http/Controllers/RecipeController.php:44
 * @route '/recipes'
@@ -608,6 +437,177 @@ updateForm.patch = (args: { recipe: string | { id: string } } | [recipe: string 
 
 update.form = updateForm
 
-const RecipeController = { image, destroy, index, create, store, edit, update }
+/**
+* @see \App\Http\Controllers\RecipeController::destroy
+* @see app/Http/Controllers/RecipeController.php:169
+* @route '/recipes'
+*/
+export const destroy = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: destroy.url(options),
+    method: 'delete',
+})
+
+destroy.definition = {
+    methods: ["delete"],
+    url: '/recipes',
+} satisfies RouteDefinition<["delete"]>
+
+/**
+* @see \App\Http\Controllers\RecipeController::destroy
+* @see app/Http/Controllers/RecipeController.php:169
+* @route '/recipes'
+*/
+destroy.url = (options?: RouteQueryOptions) => {
+    return destroy.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\RecipeController::destroy
+* @see app/Http/Controllers/RecipeController.php:169
+* @route '/recipes'
+*/
+destroy.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+    url: destroy.url(options),
+    method: 'delete',
+})
+
+/**
+* @see \App\Http\Controllers\RecipeController::destroy
+* @see app/Http/Controllers/RecipeController.php:169
+* @route '/recipes'
+*/
+const destroyForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: destroy.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'DELETE',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\RecipeController::destroy
+* @see app/Http/Controllers/RecipeController.php:169
+* @route '/recipes'
+*/
+destroyForm.delete = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: destroy.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'DELETE',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'post',
+})
+
+destroy.form = destroyForm
+
+/**
+* @see \App\Http\Controllers\RecipeController::image
+* @see app/Http/Controllers/RecipeController.php:183
+* @route '/recipes/{recipe}/image'
+*/
+export const image = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: image.url(args, options),
+    method: 'get',
+})
+
+image.definition = {
+    methods: ["get","head"],
+    url: '/recipes/{recipe}/image',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\RecipeController::image
+* @see app/Http/Controllers/RecipeController.php:183
+* @route '/recipes/{recipe}/image'
+*/
+image.url = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { recipe: args }
+    }
+
+    if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+        args = { recipe: args.id }
+    }
+
+    if (Array.isArray(args)) {
+        args = {
+            recipe: args[0],
+        }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+        recipe: typeof args.recipe === 'object'
+        ? args.recipe.id
+        : args.recipe,
+    }
+
+    return image.definition.url
+            .replace('{recipe}', parsedArgs.recipe.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\RecipeController::image
+* @see app/Http/Controllers/RecipeController.php:183
+* @route '/recipes/{recipe}/image'
+*/
+image.get = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: image.url(args, options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\RecipeController::image
+* @see app/Http/Controllers/RecipeController.php:183
+* @route '/recipes/{recipe}/image'
+*/
+image.head = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: image.url(args, options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\RecipeController::image
+* @see app/Http/Controllers/RecipeController.php:183
+* @route '/recipes/{recipe}/image'
+*/
+const imageForm = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: image.url(args, options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\RecipeController::image
+* @see app/Http/Controllers/RecipeController.php:183
+* @route '/recipes/{recipe}/image'
+*/
+imageForm.get = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: image.url(args, options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\RecipeController::image
+* @see app/Http/Controllers/RecipeController.php:183
+* @route '/recipes/{recipe}/image'
+*/
+imageForm.head = (args: { recipe: string | { id: string } } | [recipe: string | { id: string } ] | string | { id: string }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: image.url(args, {
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+image.form = imageForm
+
+const RecipeController = { index, create, store, edit, update, destroy, image }
 
 export default RecipeController

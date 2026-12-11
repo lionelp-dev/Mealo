@@ -1,5 +1,117 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
+* @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
+* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @route '/recipes/generate'
+*/
+export const generateRecipes = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: generateRecipes.url(options),
+    method: 'post',
+})
+
+generateRecipes.definition = {
+    methods: ["post"],
+    url: '/recipes/generate',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
+* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @route '/recipes/generate'
+*/
+generateRecipes.url = (options?: RouteQueryOptions) => {
+    return generateRecipes.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
+* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @route '/recipes/generate'
+*/
+generateRecipes.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: generateRecipes.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
+* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @route '/recipes/generate'
+*/
+const generateRecipesForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: generateRecipes.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
+* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @route '/recipes/generate'
+*/
+generateRecipesForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: generateRecipes.url(options),
+    method: 'post',
+})
+
+generateRecipes.form = generateRecipesForm
+
+/**
+* @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
+* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @route '/recipes/generate-image'
+*/
+export const generateRecipeImage = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: generateRecipeImage.url(options),
+    method: 'post',
+})
+
+generateRecipeImage.definition = {
+    methods: ["post"],
+    url: '/recipes/generate-image',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
+* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @route '/recipes/generate-image'
+*/
+generateRecipeImage.url = (options?: RouteQueryOptions) => {
+    return generateRecipeImage.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
+* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @route '/recipes/generate-image'
+*/
+generateRecipeImage.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: generateRecipeImage.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
+* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @route '/recipes/generate-image'
+*/
+const generateRecipeImageForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: generateRecipeImage.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
+* @see app/Http/Controllers/RecipeGenerationController.php:129
+* @route '/recipes/generate-image'
+*/
+generateRecipeImageForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: generateRecipeImage.url(options),
+    method: 'post',
+})
+
+generateRecipeImage.form = generateRecipeImageForm
+
+/**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipePreview
 * @see app/Http/Controllers/RecipeGenerationController.php:31
 * @route '/recipes/generate-preview'
@@ -56,60 +168,60 @@ generateRecipePreviewForm.post = (options?: RouteQueryOptions): RouteFormDefinit
 generateRecipePreview.form = generateRecipePreviewForm
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
-* @see app/Http/Controllers/RecipeGenerationController.php:55
-* @route '/recipes/generate'
+* @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
+* @see app/Http/Controllers/RecipeGenerationController.php:95
+* @route '/recipes/generated'
 */
-export const generateRecipes = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: generateRecipes.url(options),
+export const saveGeneratedRecipe = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: saveGeneratedRecipe.url(options),
     method: 'post',
 })
 
-generateRecipes.definition = {
+saveGeneratedRecipe.definition = {
     methods: ["post"],
-    url: '/recipes/generate',
+    url: '/recipes/generated',
 } satisfies RouteDefinition<["post"]>
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
-* @see app/Http/Controllers/RecipeGenerationController.php:55
-* @route '/recipes/generate'
+* @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
+* @see app/Http/Controllers/RecipeGenerationController.php:95
+* @route '/recipes/generated'
 */
-generateRecipes.url = (options?: RouteQueryOptions) => {
-    return generateRecipes.definition.url + queryParams(options)
+saveGeneratedRecipe.url = (options?: RouteQueryOptions) => {
+    return saveGeneratedRecipe.definition.url + queryParams(options)
 }
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
-* @see app/Http/Controllers/RecipeGenerationController.php:55
-* @route '/recipes/generate'
+* @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
+* @see app/Http/Controllers/RecipeGenerationController.php:95
+* @route '/recipes/generated'
 */
-generateRecipes.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: generateRecipes.url(options),
+saveGeneratedRecipe.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: saveGeneratedRecipe.url(options),
     method: 'post',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
-* @see app/Http/Controllers/RecipeGenerationController.php:55
-* @route '/recipes/generate'
+* @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
+* @see app/Http/Controllers/RecipeGenerationController.php:95
+* @route '/recipes/generated'
 */
-const generateRecipesForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: generateRecipes.url(options),
+const saveGeneratedRecipeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: saveGeneratedRecipe.url(options),
     method: 'post',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
-* @see app/Http/Controllers/RecipeGenerationController.php:55
-* @route '/recipes/generate'
+* @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
+* @see app/Http/Controllers/RecipeGenerationController.php:95
+* @route '/recipes/generated'
 */
-generateRecipesForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: generateRecipes.url(options),
+saveGeneratedRecipeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: saveGeneratedRecipe.url(options),
     method: 'post',
 })
 
-generateRecipes.form = generateRecipesForm
+saveGeneratedRecipe.form = saveGeneratedRecipeForm
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::getGenerationStatus
@@ -210,118 +322,6 @@ getGenerationStatusForm.head = (args: { generationId: string | number } | [gener
 
 getGenerationStatus.form = getGenerationStatusForm
 
-/**
-* @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
-* @see app/Http/Controllers/RecipeGenerationController.php:95
-* @route '/recipes/generated'
-*/
-export const saveGeneratedRecipe = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: saveGeneratedRecipe.url(options),
-    method: 'post',
-})
-
-saveGeneratedRecipe.definition = {
-    methods: ["post"],
-    url: '/recipes/generated',
-} satisfies RouteDefinition<["post"]>
-
-/**
-* @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
-* @see app/Http/Controllers/RecipeGenerationController.php:95
-* @route '/recipes/generated'
-*/
-saveGeneratedRecipe.url = (options?: RouteQueryOptions) => {
-    return saveGeneratedRecipe.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
-* @see app/Http/Controllers/RecipeGenerationController.php:95
-* @route '/recipes/generated'
-*/
-saveGeneratedRecipe.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: saveGeneratedRecipe.url(options),
-    method: 'post',
-})
-
-/**
-* @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
-* @see app/Http/Controllers/RecipeGenerationController.php:95
-* @route '/recipes/generated'
-*/
-const saveGeneratedRecipeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: saveGeneratedRecipe.url(options),
-    method: 'post',
-})
-
-/**
-* @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
-* @see app/Http/Controllers/RecipeGenerationController.php:95
-* @route '/recipes/generated'
-*/
-saveGeneratedRecipeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: saveGeneratedRecipe.url(options),
-    method: 'post',
-})
-
-saveGeneratedRecipe.form = saveGeneratedRecipeForm
-
-/**
-* @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
-* @see app/Http/Controllers/RecipeGenerationController.php:129
-* @route '/recipes/generate-image'
-*/
-export const generateRecipeImage = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: generateRecipeImage.url(options),
-    method: 'post',
-})
-
-generateRecipeImage.definition = {
-    methods: ["post"],
-    url: '/recipes/generate-image',
-} satisfies RouteDefinition<["post"]>
-
-/**
-* @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
-* @see app/Http/Controllers/RecipeGenerationController.php:129
-* @route '/recipes/generate-image'
-*/
-generateRecipeImage.url = (options?: RouteQueryOptions) => {
-    return generateRecipeImage.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
-* @see app/Http/Controllers/RecipeGenerationController.php:129
-* @route '/recipes/generate-image'
-*/
-generateRecipeImage.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
-    url: generateRecipeImage.url(options),
-    method: 'post',
-})
-
-/**
-* @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
-* @see app/Http/Controllers/RecipeGenerationController.php:129
-* @route '/recipes/generate-image'
-*/
-const generateRecipeImageForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: generateRecipeImage.url(options),
-    method: 'post',
-})
-
-/**
-* @see \App\Http\Controllers\RecipeGenerationController::generateRecipeImage
-* @see app/Http/Controllers/RecipeGenerationController.php:129
-* @route '/recipes/generate-image'
-*/
-generateRecipeImageForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-    action: generateRecipeImage.url(options),
-    method: 'post',
-})
-
-generateRecipeImage.form = generateRecipeImageForm
-
-const RecipeGenerationController = { generateRecipePreview, generateRecipes, getGenerationStatus, saveGeneratedRecipe, generateRecipeImage }
+const RecipeGenerationController = { generateRecipes, generateRecipeImage, generateRecipePreview, saveGeneratedRecipe, getGenerationStatus }
 
 export default RecipeGenerationController

@@ -3,6 +3,7 @@
 namespace App\Actions\Recipes;
 
 use App\Exceptions\Recipe\RecipeImageGenerationException;
+use App\Services\TraceExternalCall;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
@@ -10,6 +11,8 @@ use Throwable;
 
 class RecipeImageAIGenerationAction
 {
+    public function __construct(private TraceExternalCall $traceExternalCall) {}
+
     /**
      * Get the instructions that the agent should follow.
      */
@@ -39,7 +42,7 @@ class RecipeImageAIGenerationAction
                 throw new RuntimeException('Missing OpenRouter provider URL');
             }
 
-            $response = Http::baseUrl($aiProviderUrl)
+            $response = $this->traceExternalCall->trace('OpenRouter', 'recipe image', fn () => Http::baseUrl($aiProviderUrl)
                 ->withToken($apiKey)
                 ->withHeaders(array_filter([
                     'HTTP-Referer' => config('ai.providers.openrouter.http_referer'),
@@ -54,12 +57,11 @@ class RecipeImageAIGenerationAction
                     'quality' => 'low',
                     'output_format' => 'jpeg',
                     'output_compression' => 75,
-                ]);
+                ]));
 
             if (! $response->successful()) {
                 Log::warning('OpenRouter recipe image generation failed.', [
                     'status' => $response->status(),
-                    'error' => $response->json('error.message') ?? $response->body(),
                 ]);
 
                 throw new RuntimeException('OpenRouter image generation failed');

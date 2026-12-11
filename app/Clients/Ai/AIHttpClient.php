@@ -2,12 +2,15 @@
 
 namespace App\Clients\Ai;
 
+use App\Services\TraceExternalCall;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use InvalidArgumentException;
 
 final class AIHttpClient
 {
+    public function __construct(private TraceExternalCall $traceExternalCall) {}
+
     /**
      * @param  array<string, mixed>  $payload
      */
@@ -24,10 +27,10 @@ final class AIHttpClient
             throw new InvalidArgumentException('AI service token must be configured.');
         }
 
-        return Http::baseUrl($baseUrl)
+        return $this->traceExternalCall->trace('AI service', $uri, fn () => Http::baseUrl($baseUrl)
             ->acceptJson()
             ->withToken($token)
             ->timeout($timeout)
-            ->post($uri, $payload);
+            ->post($uri, $payload));
     }
 }

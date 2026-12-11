@@ -61,7 +61,7 @@ class RecipeDiscoveryJob implements ShouldQueue
         Log::error('Queued recipe discovery failed.', [
             'discovery_id' => $this->discoveryId,
             'user_id' => $this->userId,
-            'exception' => $exception,
+            'error' => $exception::class,
         ]);
     }
 }

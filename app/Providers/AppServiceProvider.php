@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Clients\Middleware\AddRequestIdHeaderMiddleware;
 use App\Listeners\GenerateStarterRecipesForNewUser;
 use App\Models\Recipe;
 use App\Models\User;
@@ -9,6 +10,7 @@ use App\Policies\RecipePolicy;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -26,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Http::globalRequestMiddleware(new AddRequestIdHeaderMiddleware);
+
         Gate::policy(Recipe::class, RecipePolicy::class);
 
         // Admin panel access is app-wide and not scoped to a workspace, so it is

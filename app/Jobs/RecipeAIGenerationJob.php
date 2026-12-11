@@ -32,14 +32,6 @@ class RecipeAIGenerationJob implements ShouldQueue
         RecipeStoreAction $recipeStoreAction,
     ): void {
         try {
-            $payload = $this->recipeAIGenerationRequestData->aiPayload();
-            $prompt = $payload['message']['content'];
-            $mealTime = $payload['context']['meal_time'];
-
-            echo 'Generating recipe for '
-                .($mealTime ?? 'unspecified meal time')
-                .": {$prompt}\n";
-
             $user = User::query()->find($this->userId);
 
             if (! $user) {
@@ -59,18 +51,11 @@ class RecipeAIGenerationJob implements ShouldQueue
                     $generatedRecipe,
                 );
             }
-
-            Log::info('Recipes generated via queue.', [
-                'count' => count($recipes),
-                'meal_time' => $mealTime,
-            ]);
-
         } catch (\Exception $e) {
-            $payload = $this->recipeAIGenerationRequestData->aiPayload();
-            $prompt = $payload['message']['content'];
-
-            echo "Failed recipe generation: {$e->getMessage()}\n";
-            Log::error("Recipe generation failed: {$prompt} - {$e->getMessage()}");
+            Log::error('Recipe generation failed.', [
+                'user_id' => $this->userId,
+                'error' => $e::class,
+            ]);
             throw $e;
         }
     }

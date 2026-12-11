@@ -51,7 +51,7 @@ class RecipeImageAIGenerationJob implements ShouldQueue
                     'recipe_id' => $recipe->id,
                     'recipe_name' => $recipe->name,
                     'user_id' => $this->userId,
-                    'error' => $e->getMessage(),
+                    'error' => $e::class,
                 ]);
             }
         }
