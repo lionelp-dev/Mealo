@@ -5,11 +5,11 @@ import type { NextFn } from '@adonisjs/core/types/http'
 
 export default class ServiceTokenMiddleware {
   async handle({ request, response }: HttpContext, next: NextFn) {
-    const expectedToken = env.get('SERVICE_TOKEN')
+    const expectedToken = env.get('AI_SERVICE_TOKEN')
 
     if (!expectedToken) {
       return response.status(500).send({
-        detail: 'SERVICE_TOKEN must be configured',
+        detail: 'AI_SERVICE_TOKEN must be configured',
       })
     }
 

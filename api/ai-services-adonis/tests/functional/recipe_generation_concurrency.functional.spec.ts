@@ -8,11 +8,11 @@ import { TraceExternalCall } from '#services/trace_external_call'
 import { RecipeGenerationBase } from '../../app/use_cases/recipe_generation_base_use_case.js'
 import {
   createGenerationRequest,
-  TEST_SERVICE_TOKEN,
+  TEST_AI_SERVICE_TOKEN,
 } from '../helpers/create_generation_request.js'
 
 const ORIGINAL_MODE = env.get('RECIPE_GENERATION_MODE')
-const ORIGINAL_TOKEN = env.get('SERVICE_TOKEN')
+const ORIGINAL_TOKEN = env.get('AI_SERVICE_TOKEN')
 
 class FakeBudgetService extends OpenRouterBudgetService {
   override async hasEnoughBudget() {
@@ -53,7 +53,7 @@ test.group('Concurrence de génération de recettes', (group) => {
 
   group.each.setup(() => {
     env.set('RECIPE_GENERATION_MODE', 'generate')
-    env.set('SERVICE_TOKEN', TEST_SERVICE_TOKEN)
+    env.set('AI_SERVICE_TOKEN', TEST_AI_SERVICE_TOKEN)
     fakeRecipeGenerationUseCase = new FakeRecipeGenerationUseCase()
     releaseCallbacks = []
 
@@ -70,7 +70,7 @@ test.group('Concurrence de génération de recettes', (group) => {
         app.container.restore(OpenRouterBudgetService)
         app.container.restore(RecipeGenerationBase)
         env.set('RECIPE_GENERATION_MODE', ORIGINAL_MODE)
-        env.set('SERVICE_TOKEN', ORIGINAL_TOKEN)
+        env.set('AI_SERVICE_TOKEN', ORIGINAL_TOKEN)
       }
     }
   })

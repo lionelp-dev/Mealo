@@ -21,7 +21,7 @@ export default await Env.create(new URL('../', import.meta.url), {
   // App
   APP_KEY: Env.schema.secret(),
   APP_URL: Env.schema.string({ format: 'url', tld: false }),
-  SERVICE_TOKEN: Env.schema.string.optional(),
+  AI_SERVICE_TOKEN: Env.schema.string.optional(),
   OPENROUTER_API_KEY: Env.schema.string.optional(),
   OPENROUTER_BASE_URL: Env.schema.string(),
   OPENROUTER_MODEL: Env.schema.string.optional(),

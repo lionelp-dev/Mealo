@@ -107,24 +107,24 @@ Générez un jeton d'authentification :
 openssl rand -hex 32
 ```
 
-Renseignez sa valeur dans `SERVICE_TOKEN` dans le fichier `.env`, puis démarrez le serveur :
+Renseignez sa valeur dans `AI_SERVICE_TOKEN` dans le fichier `.env`, puis démarrez le serveur :
 
 ```bash
 pnpm dev
 ```
 
-Conservez ce jeton confidentiel et ne le versionnez pas.
+Conservez ce jeton confidentiel et ne le versionnez pas. Pour une installation existante, renommez `SERVICE_TOKEN` en `AI_SERVICE_TOKEN` dans votre fichier `.env` en conservant sa valeur, puis redémarrez le service.
 
 ### Première requête
 
 ```bash
 curl -X POST http://127.0.0.1:3333/recipes/generate \
-  -H 'Authorization: Bearer VOTRE_SERVICE_TOKEN' \
+  -H 'Authorization: Bearer VOTRE_AI_SERVICE_TOKEN' \
   -H 'Content-Type: application/json' \
   -d '{"prompt":"Je cherche un repas léger et savoureux."}'
 ```
 
-Remplacez `VOTRE_SERVICE_TOKEN` par le jeton renseigné dans votre fichier `.env`.
+Remplacez `VOTRE_AI_SERVICE_TOKEN` par le jeton renseigné dans votre fichier `.env`.
 
 L'API retourne un lot de recettes et leurs visuels, sélectionnés aléatoirement dans la bibliothèque fournie.
 
@@ -204,7 +204,7 @@ Utilisez un compte PostgreSQL en lecture seule. N'exécutez aucune migration sur
 Toutes les routes internes nécessitent une authentification :
 
 ```http
-Authorization: Bearer <SERVICE_TOKEN>
+Authorization: Bearer <AI_SERVICE_TOKEN>
 ```
 
 ### `POST /recipes/generate`
@@ -220,7 +220,7 @@ Retourne un lot de recettes selon le mode configuré.
 
 ```bash
 curl -X POST http://127.0.0.1:3333/recipes/generate \
-  -H 'Authorization: Bearer VOTRE_SERVICE_TOKEN' \
+  -H 'Authorization: Bearer VOTRE_AI_SERVICE_TOKEN' \
   -H 'Content-Type: application/json' \
   -d '{
     "user_id": 1,
@@ -232,7 +232,7 @@ curl -X POST http://127.0.0.1:3333/recipes/generate \
 
 ```bash
 curl -X POST http://127.0.0.1:3333/recipes/generate \
-  -H 'Authorization: Bearer VOTRE_SERVICE_TOKEN' \
+  -H 'Authorization: Bearer VOTRE_AI_SERVICE_TOKEN' \
   -H 'Content-Type: application/json' \
   -d '{
     "prompt": "Je cherche un repas léger et savoureux."

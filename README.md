@@ -13,11 +13,11 @@ Elle repose sur quatre fonctionnalités principales :
 
 ## Prérequis
 
-- PHP 8.2+ ;
-- Composer ;
-- Node.js 24+ ;
-- pnpm 10 ;
-- SQLite.
+- PHP 8.2+
+- Composer
+- Node.js 24+
+- pnpm 10
+- SQLite
 
 ## Installation
 
@@ -52,20 +52,10 @@ Générer la clé applicative du service IA :
 (cd api/ai-services-adonis && node ace generate:key)
 ```
 
-Générer un jeton, copier la veur affichée et metter la dans chacun de ces deux fichiers :
+Générer le jeton qui authentifie les requêtes de Laravel auprès du service IA :
 
 ```bash
-openssl rand -hex 32
-```
-
-```dotenv
-# .env (à la racine du projet)
-AI_SERVICE_TOKEN=
-```
-
-```dotenv
-# api/ai-services-adonis/.env
-SERVICE_TOKEN=
+php artisan ai-services-key:generate
 ```
 
 Créer la base de données SQLite :
@@ -82,6 +72,12 @@ USERS_DEV_PASSWORD=...
 USERS_TEST_PASSWORD=...
 ```
 
+Appliquer les migrations :
+
+```bash
+php artisan migrate --seed
+```
+
 La clé OpenRouter est facultative pour installer et tester la découverte de recettes : le service IA est configuré par défaut en mode `read`, qui utilise une bibliothèque de recettes existantes. Pour générer du contenu avec l'IA, renseigner une vraie clé OpenRouter dans les deux fichiers :
 
 ```dotenv
@@ -94,23 +90,15 @@ OPENROUTER_API_KEY=...
 OPENROUTER_API_KEY=...
 ```
 
-Choisir le mode de découverte des recettes dans le fichier du service IA :
+Choisissez le mode generate dans le fichier d'environnement du service IA :
 
 ```dotenv
 # api/ai-services-adonis/.env
-RECIPE_GENERATION_MODE=read
+RECIPE_GENERATION_MODE=generate
 ```
 
-- `read` lit des recettes dans une bibliothèque préalablement alimentée, sans génération IA.
 - `generate` génère des recettes avec l'IA et nécessite une clé OpenRouter.
-
-Pour changer de mode, remplacer `read` par `generate` (ou inversement), puis redémarrer le service IA. Voir son [README](api/ai-services-adonis/README.md) pour la configuration et la création de la bibliothèque de recettes.
-
-Appliquer les migrations :
-
-```bash
-php artisan migrate --seed
-```
+- `read` lit des recettes dans une bibliothèque préalablement alimentée, sans génération IA.
 
 ## Démarrage
 

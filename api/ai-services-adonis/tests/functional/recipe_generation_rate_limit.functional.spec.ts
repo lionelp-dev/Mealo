@@ -8,7 +8,7 @@ import { RecipeGenerationBase } from '../../app/use_cases/recipe_generation_base
 import type { RecipeGenerationRequest } from '../../app/use_cases/recipe_generation_base_use_case.js'
 import {
   createGenerationRequest,
-  TEST_SERVICE_TOKEN,
+  TEST_AI_SERVICE_TOKEN,
 } from '../helpers/create_generation_request.js'
 
 class FakeBudgetService extends OpenRouterBudgetService {
@@ -50,10 +50,10 @@ test.group('Quota de requêtes de génération de recettes', (group) => {
 
   group.each.setup(async () => {
     const originalMode = env.get('RECIPE_GENERATION_MODE')
-    const originalToken = env.get('SERVICE_TOKEN')
+    const originalToken = env.get('AI_SERVICE_TOKEN')
 
     env.set('RECIPE_GENERATION_MODE', 'generate')
-    env.set('SERVICE_TOKEN', TEST_SERVICE_TOKEN)
+    env.set('AI_SERVICE_TOKEN', TEST_AI_SERVICE_TOKEN)
     fakeRecipeGeneration = new FakeRecipeGeneration()
     fakeBudgetService = new FakeBudgetService(await app.container.make(TraceExternalCall))
 
@@ -67,7 +67,7 @@ test.group('Quota de requêtes de génération de recettes', (group) => {
         app.container.restore(OpenRouterBudgetService)
         app.container.restore(RecipeGenerationBase)
         env.set('RECIPE_GENERATION_MODE', originalMode)
-        env.set('SERVICE_TOKEN', originalToken)
+        env.set('AI_SERVICE_TOKEN', originalToken)
       }
     }
   })
@@ -128,7 +128,7 @@ test.group('Quota de requêtes de génération de recettes', (group) => {
   test('transmet user_id et exige sa présence en mode generate', async ({ client, assert }) => {
     const missing = await client
       .post('/recipes/generate')
-      .header('Authorization', `Bearer ${TEST_SERVICE_TOKEN}`)
+      .header('Authorization', `Bearer ${TEST_AI_SERVICE_TOKEN}`)
       .json({ prompt: 'Une recette de pâtes' })
     missing.assertStatus(422)
     missing.assertBodyContains({
@@ -144,7 +144,7 @@ test.group('Quota de requêtes de génération de recettes', (group) => {
     env.set('RECIPE_GENERATION_MODE', 'read')
     const response = await client
       .post('/recipes/generate')
-      .header('Authorization', `Bearer ${TEST_SERVICE_TOKEN}`)
+      .header('Authorization', `Bearer ${TEST_AI_SERVICE_TOKEN}`)
       .json({ prompt: 'Une recette de pâtes' })
     response.assertStatus(200)
     assert.isUndefined(fakeRecipeGeneration.lastRequest?.userId)

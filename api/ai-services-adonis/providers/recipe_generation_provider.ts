@@ -12,7 +12,9 @@ export default class RecipeGenerationProvider {
   constructor(protected app: ApplicationService) {}
 
   register() {
-    this.app.container.bind(RecipeRepository, (resolver) => resolver.make(RecipeApplicationRepository))
+    this.app.container.bind(RecipeRepository, (resolver) =>
+      resolver.make(RecipeApplicationRepository)
+    )
 
     this.app.container.bind(OpenRouterImageGenerator, async (resolver) => {
       return new OpenRouterImageGenerator({}, await resolver.make(TraceExternalCall))
