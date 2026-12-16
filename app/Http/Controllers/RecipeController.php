@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Actions\Recipes\RecipeDestroyAction;
 use App\Actions\Recipes\RecipeFiltersAction;
-use App\Actions\Recipes\RecipeImageAIGenerationAction;
 use App\Actions\Recipes\RecipeSearchAction;
 use App\Actions\Recipes\RecipeSearchIngredientsAction;
 use App\Actions\Recipes\RecipeSearchTagsAction;
@@ -124,7 +123,6 @@ class RecipeController extends Controller
         RecipeSearchRequestData $recipeSearchRequestData,
         RecipeSearchIngredientsAction $recipeSearchIngredientsAction,
         RecipeSearchTagsAction $recipeSearchTagsAction,
-        RecipeImageAIGenerationAction $recipeImageAIGenerationAction,
     ): Response|RedirectResponse {
         try {
             Gate::authorize('update', $recipe);

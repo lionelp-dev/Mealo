@@ -1,5 +1,6 @@
 DOCKER = docker
-DOCKER_COMPOSE = docker compose
+DOCKER_ENV_FILE ?= $(or $(wildcard .env.docker),.env)
+DOCKER_COMPOSE = MEALO_ENV_FILE="$(DOCKER_ENV_FILE)" docker compose --env-file "$(DOCKER_ENV_FILE)"
 DOCKER_COMPOSE_UP = $(DOCKER_COMPOSE) up -d
 DOCKER_IMAGES = $(shell docker images -q)
 DOCKER_CONTAINERS = $(shell docker ps -a -q)

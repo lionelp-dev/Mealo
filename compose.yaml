@@ -1,16 +1,100 @@
 services:
-    db:
-        image: postgres
-        restart: always
-        shm_size: 128mb
+    db-ready:
+        image: postgres:18
+        env_file:
+            - ${MEALO_ENV_FILE:-.env}
+        entrypoint: ['tail', '-f', '/dev/null']
+        tmpfs:
+            - /var/lib/postgresql
+        healthcheck:
+            test:
+                - CMD-SHELL
+                - >-
+                    PGSSLMODE="$${DB_SSLMODE:-prefer}" pg_isready -q
+                    -h "$${DB_HOST:?DB_HOST manquant}"
+                    -p "$${DB_PORT:-5432}"
+                    -U "$${DB_USERNAME}"
+                    -d "$${DB_DATABASE}"
+            interval: 2s
+            timeout: 3s
+            retries: 30
+
+    app:
+        image: mealo-app
+        build:
+            context: .
+            dockerfile: dockerfile
         ports:
-            - '5432:5432'
+            - '8000:80'
+        env_file:
+            - ${MEALO_ENV_FILE:-.env}
         environment:
-            POSTGRES_DB: ${DB_DATABASE}
-            POSTGRES_USER: ${DB_USERNAME}
-            POSTGRES_PASSWORD: ${DB_PASSWORD}
-        volumes:
-            - pgsql_data:/var/lib/postgresql
+            AI_SERVICE_URL: http://ai-services-adonis:3333
+        depends_on:
+            migrate:
+                condition: service_completed_successfully
+        restart: unless-stopped
+
+
+    migrate:
+        image: mealo-app
+        healthcheck:
+            disable: true
+        env_file:
+            - ${MEALO_ENV_FILE:-.env}
+        depends_on:
+            db-ready:
+                condition: service_healthy
+        restart: 'no'
+        entrypoint: ['php', 'artisan']
+        command: ['migrate', '--force']
+
+
+    worker:
+        image: mealo-app
+        healthcheck:
+            disable: true
+        env_file:
+            - ${MEALO_ENV_FILE:-.env}
+        environment:
+            AI_SERVICE_URL: http://ai-services-adonis:3333
+        entrypoint: ['php', 'artisan']
+        command:
+            [
+                'queue:work',
+                '--queue=default,recipes-ai-generation,recipes-images-ai-generation',
+                '--tries=1',
+                '--timeout=300',
+                '--sleep=3',
+            ]
+        restart: unless-stopped
+        depends_on:
+            migrate:
+                condition: service_completed_successfully
+
+    ai-services-adonis:
+        build:
+            context: .
+            dockerfile: api/ai-services-adonis/Dockerfile
+        env_file:
+            - ./api/ai-services-adonis/.env
+        environment:
+            NODE_ENV: production
+            HOST: 0.0.0.0
+            APP_URL: http://ai-services-adonis:3333
+            AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-}
+        healthcheck:
+            test:
+                [
+                    'CMD',
+                    'node',
+                    '-e',
+                    "fetch('http://127.0.0.1:3333/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 12
+
     maildev:
         image: maildev/maildev:latest
         container_name: maildev
@@ -26,5 +110,4 @@ services:
         volumes:
             - maildev_data:/tmp
 volumes:
-    pgsql_data:
     maildev_data:
