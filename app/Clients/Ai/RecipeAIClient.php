@@ -48,9 +48,13 @@ final class RecipeAIClient
      */
     public function discover(RecipeDiscoveryRequestData $payload, User $user): array
     {
+        // Jobs queued before the form sent separate preferences only have prompt and meal_times.
         $response = $this->http->post('/internal/recipes/discover', [
             'user_id' => $user->id,
             'prompt' => $payload->prompt,
+            ...$payload->foodPreferences(),
+            'styles' => $payload->styles ?? [],
+            'effort' => $payload->effort ?? null,
             'selected_meal_times' => $payload->meal_times,
         ], 180);
 

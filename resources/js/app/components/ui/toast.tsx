@@ -1,26 +1,44 @@
 import { Typography } from '@/app/components/Typography';
-import { FlashMessage } from '@/types';
-import { useEffect, useState } from 'react';
+import type { FlashMessage } from '@/types';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import { createPortal } from 'react-dom';
 
 type Toast = {
-  id: string;
+  id: number;
   message: string;
   type: 'success' | 'error' | 'warning' | 'info';
 };
 
-type ToastItemProps = Omit<Toast, 'id'> & {
-  onClose: () => void;
+type ToastItemProps = Toast & {
+  onClose: (id: number) => void;
 };
 
-function ToastItem({ message, type, onClose }: ToastItemProps) {
+type ShowToast = (message: string, type: Toast['type']) => void;
+
+const ToastContext = createContext<ShowToast | null>(null);
+
+export function useToast() {
+  const showToast = useContext(ToastContext);
+  if (!showToast) throw new Error('useToast must be used within Toast');
+  return showToast;
+}
+
+function ToastItem({ id, message, type, onClose }: ToastItemProps) {
   useEffect(() => {
     const timer = setTimeout(() => {
-      onClose();
+      onClose(id);
     }, 2000);
 
     return () => clearTimeout(timer);
-  }, [onClose]);
+  }, [id, onClose]);
 
   const typeStyles: Record<Toast['type'], string> = {
     success: 'alert-success',
@@ -37,7 +55,10 @@ function ToastItem({ message, type, onClose }: ToastItemProps) {
   };
 
   return (
-    <div className={`alert ${typeStyles[type]} z-30 mb-2`}>
+    <div
+      role={type === 'error' ? 'alert' : undefined}
+      className={`alert ${typeStyles[type]} z-30 mb-2`}
+    >
       <span>{icons[type]}</span>
       <Typography as="span" variant="body-sm" tone="inherit">
         {message}
@@ -46,73 +67,49 @@ function ToastItem({ message, type, onClose }: ToastItemProps) {
   );
 }
 
-export default function Toast({ flash }: { flash: FlashMessage }) {
+export default function Toast({
+  flash,
+  children,
+}: {
+  flash: FlashMessage;
+  children?: ReactNode;
+}) {
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const nextId = useRef(0);
+  const showToast = useCallback<ShowToast>((message, type) => {
+    const toast = { id: nextId.current++, message, type };
+    setToasts((prev) => [...prev, toast]);
+  }, []);
 
   useEffect(() => {
-    const newToasts: Toast[] = [];
-    const timestamp = Date.now();
+    if (flash.success) showToast(flash.success, 'success');
+    if (flash.error) showToast(flash.error, 'error');
+    if (flash.warning) showToast(flash.warning, 'warning');
+    if (flash.message) showToast(flash.message, 'info');
+  }, [flash, showToast]);
 
-    if (flash.success) {
-      newToasts.push({
-        id: `success-${timestamp}`,
-        message: flash.success,
-        type: 'success',
-      });
-    }
-    if (flash.error) {
-      newToasts.push({
-        id: `error-${timestamp}`,
-        message: flash.error,
-        type: 'error',
-      });
-    }
-    if (flash.warning) {
-      newToasts.push({
-        id: `warning-${timestamp}`,
-        message: flash.warning,
-        type: 'warning',
-      });
-    }
-    if (flash.message) {
-      newToasts.push({
-        id: `message-${timestamp}`,
-        message: flash.message,
-        type: 'info',
-      });
-    }
-
-    if (newToasts.length > 0) {
-      setToasts((prev) => [...prev, ...newToasts]);
-    }
-  }, [flash]);
-
-  const removeToast = (id: string) => {
+  const removeToast = useCallback((id: number) => {
     setToasts((prev) => prev.filter((toast) => toast.id !== id));
-  };
-
-  if (toasts.length === 0) {
-    return null;
-  }
+  }, []);
 
   return (
-    <>
-      {toasts.map((toast) => (
-        <ToastItem
-          key={toast.id}
-          message={toast.message}
-          type={toast.type}
-          onClose={() => removeToast(toast.id)}
-        />
-      ))}
-    </>
+    <ToastContext.Provider value={showToast}>
+      {children}
+      {toasts.length > 0 && (
+        <ToastPortal>
+          {toasts.map((toast) => (
+            <ToastItem key={toast.id} {...toast} onClose={removeToast} />
+          ))}
+        </ToastPortal>
+      )}
+    </ToastContext.Provider>
   );
 }
 
-Toast.Portal = ({ children }: { children: React.ReactNode }) => {
+function ToastPortal({ children }: { children: ReactNode }) {
   if (typeof window === 'undefined') return null;
   return createPortal(
     <div className="toast-bottom toast-end toast fixed z-60">{children}</div>,
     document.body,
   );
-};
+}

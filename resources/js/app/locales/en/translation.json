@@ -112,6 +112,89 @@
         "pageTitle": "Dashboard"
     },
     "recipes": {
+        "discovery": {
+            "title": "Discovery mode",
+            "description": "Explore personalized recipes with AI and add your favorites to your recipe book.",
+            "criteria": {
+                "title": "What are you in the mood for?",
+                "description": "Let your cravings inspire new recipes.",
+                "prompt": "Craving something specific?",
+                "placeholder": "Describe what you’d like to eat...",
+                "inspiration": "Need some inspiration?",
+                "selections_zero": "Select as many as you like",
+                "selections_one": "{{count}} selection",
+                "selections_other": "{{count}} selections",
+                "refine": "Narrow down my search",
+                "mealTime": "Meals",
+                "allMeals": "All meals",
+                "effort": "Cooking effort",
+                "diet": "Food preferences",
+                "dietGroup": "Diet",
+                "clearAll": "Clear all",
+                "noPreference": "No preference",
+                "restrictions": "Restrictions",
+                "hint": "You can discover recipes without specifying any criteria."
+            },
+            "actions": {
+                "generate": "Discover recipes",
+                "surprise": "Surprise me",
+                "refine": "Edit criteria",
+                "saving": "Adding…",
+                "saveLong": "Add to recipe book",
+                "save": "Add",
+                "skip": "Skip",
+                "resume": "Resume",
+                "discover": "Discover recipes with AI",
+                "discoverShort": "Discover with AI",
+                "quitDiscovery": "Quit discovery"
+            },
+            "result": {
+                "noImage": "Image unavailable",
+                "ai": "AI suggestion",
+                "duration": "{{minutes}} min"
+            },
+            "loading": {
+                "title": "Your selection is taking shape…",
+                "description": "We’re preparing new recipes for you to discover.",
+                "label": "Loading",
+                "progress": "Preparing recipes and images"
+            },
+            "paused": {
+                "title": "Discovery mode paused",
+                "description": "Your suggestion and criteria are saved while you view this recipe."
+            },
+            "confirmation": "Leaving discovery will discard your request and criteria. Continue?",
+            "errors": {
+                "generation_failed": "Recipe generation failed.",
+                "generation_interrupted": "Recipe generation was interrupted.",
+                "job_not_created": "The server didn’t start generating recipes.",
+                "polling_failed": "Unable to check recipe generation progress.",
+                "missing_pool": "The server returned no suggestions.",
+                "empty_pool": "No suggestions could be generated. Try again in a moment.",
+                "save_failed": "Unable to save the recipe.",
+                "save_interrupted": "Saving the recipe was interrupted.",
+                "save_not_confirmed": "The server didn’t confirm that the recipe was saved."
+            },
+            "diets": {
+                "vegetarian": "Vegetarian",
+                "vegan": "Vegan",
+                "glutenFree": "Gluten-free",
+                "dairyFree": "Dairy-free"
+            },
+            "efforts": {
+                "quick": "Quick and easy",
+                "noCooking": "No cooking",
+                "simmer": "Slow simmer"
+            },
+            "styles": {
+                "gourmet": "Indulgent",
+                "comfort": "Comfort food",
+                "fresh": "Fresh and light",
+                "spicy": "Spicy",
+                "balanced": "Balanced",
+                "original": "Creative"
+            }
+        },
         "title": "Recipes",
         "pageTitle": "My recipes",
         "create": {
@@ -131,10 +214,8 @@
             "createButton": "Create recipe",
             "bookTitle": "My recipe book",
             "viewButton": "View my recipes",
-            "quitDiscovery": "Quit discovery",
-            "discoverShort": "Discover with AI",
-            "discover": "Discover recipes with AI",
             "filters": "Filters",
+            "removeFilter": "Remove {{label}}",
             "clearFilters": "Clear filters",
             "empty": "No recipes yet.",
             "recentlyAdded": "Added",

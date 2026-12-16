@@ -1,7 +1,7 @@
 import { END, START, StateGraph } from '@langchain/langgraph'
 import { inject } from '@adonisjs/core'
 import { RECIPE_GENERATION_BATCH_SIZE } from '../../constants.ts'
-import type { MealTime } from '../../constants.ts'
+import type { RecipeGenerationRequest } from '../../data/requests/recipe/recipe_generation.request.schema.ts'
 import { RecipeNameRequestFactory } from '../../services/recipe_name_request_factory.ts'
 import { RecipeCheckDuplicateNamesNode } from './nodes/recipe_check_duplicate_names_node.ts'
 import { RecipeGenerateNamesNode } from './nodes/recipe_generate_names_node.ts'
@@ -16,7 +16,7 @@ export class RecipeNameGenerationGraph {
     private readonly recipeCheckDuplicateNamesNode: RecipeCheckDuplicateNamesNode
   ) {}
 
-  async execute(input: { prompt: string; selectedMealTimes: MealTime[]; userId?: number }) {
+  async execute(input: RecipeGenerationRequest) {
     const state = await new StateGraph({
       state: RecipeNameGenerationState,
       context: recipeNameGenerationContextSchema,
@@ -37,10 +37,7 @@ export class RecipeNameGenerationGraph {
       .invoke(
         {
           input: {
-            pendingRequests: this.recipeNameRequestFactory.create(
-              input.prompt,
-              input.selectedMealTimes
-            ),
+            pendingRequests: this.recipeNameRequestFactory.create(input),
           },
         },
         { context: { userId: input.userId } }

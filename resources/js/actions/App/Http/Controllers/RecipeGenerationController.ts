@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
-* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @see app/Http/Controllers/RecipeGenerationController.php:31
 * @route '/recipes/generate'
 */
 export const generateRecipes = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ generateRecipes.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
-* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @see app/Http/Controllers/RecipeGenerationController.php:31
 * @route '/recipes/generate'
 */
 generateRecipes.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ generateRecipes.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
-* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @see app/Http/Controllers/RecipeGenerationController.php:31
 * @route '/recipes/generate'
 */
 generateRecipes.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ generateRecipes.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
-* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @see app/Http/Controllers/RecipeGenerationController.php:31
 * @route '/recipes/generate'
 */
 const generateRecipesForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ const generateRecipesForm = (options?: RouteQueryOptions): RouteFormDefinition<'
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipes
-* @see app/Http/Controllers/RecipeGenerationController.php:55
+* @see app/Http/Controllers/RecipeGenerationController.php:31
 * @route '/recipes/generate'
 */
 generateRecipesForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -113,7 +113,7 @@ generateRecipeImage.form = generateRecipeImageForm
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipePreview
-* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @see app/Http/Controllers/RecipeGenerationController.php:89
 * @route '/recipes/generate-preview'
 */
 export const generateRecipePreview = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -128,7 +128,7 @@ generateRecipePreview.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipePreview
-* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @see app/Http/Controllers/RecipeGenerationController.php:89
 * @route '/recipes/generate-preview'
 */
 generateRecipePreview.url = (options?: RouteQueryOptions) => {
@@ -137,7 +137,7 @@ generateRecipePreview.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipePreview
-* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @see app/Http/Controllers/RecipeGenerationController.php:89
 * @route '/recipes/generate-preview'
 */
 generateRecipePreview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -147,7 +147,7 @@ generateRecipePreview.post = (options?: RouteQueryOptions): RouteDefinition<'pos
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipePreview
-* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @see app/Http/Controllers/RecipeGenerationController.php:89
 * @route '/recipes/generate-preview'
 */
 const generateRecipePreviewForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -157,7 +157,7 @@ const generateRecipePreviewForm = (options?: RouteQueryOptions): RouteFormDefini
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::generateRecipePreview
-* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @see app/Http/Controllers/RecipeGenerationController.php:89
 * @route '/recipes/generate-preview'
 */
 generateRecipePreviewForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -169,7 +169,7 @@ generateRecipePreview.form = generateRecipePreviewForm
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
-* @see app/Http/Controllers/RecipeGenerationController.php:95
+* @see app/Http/Controllers/RecipeGenerationController.php:71
 * @route '/recipes/generated'
 */
 export const saveGeneratedRecipe = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -184,7 +184,7 @@ saveGeneratedRecipe.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
-* @see app/Http/Controllers/RecipeGenerationController.php:95
+* @see app/Http/Controllers/RecipeGenerationController.php:71
 * @route '/recipes/generated'
 */
 saveGeneratedRecipe.url = (options?: RouteQueryOptions) => {
@@ -193,7 +193,7 @@ saveGeneratedRecipe.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
-* @see app/Http/Controllers/RecipeGenerationController.php:95
+* @see app/Http/Controllers/RecipeGenerationController.php:71
 * @route '/recipes/generated'
 */
 saveGeneratedRecipe.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -203,7 +203,7 @@ saveGeneratedRecipe.post = (options?: RouteQueryOptions): RouteDefinition<'post'
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
-* @see app/Http/Controllers/RecipeGenerationController.php:95
+* @see app/Http/Controllers/RecipeGenerationController.php:71
 * @route '/recipes/generated'
 */
 const saveGeneratedRecipeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -213,7 +213,7 @@ const saveGeneratedRecipeForm = (options?: RouteQueryOptions): RouteFormDefiniti
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::saveGeneratedRecipe
-* @see app/Http/Controllers/RecipeGenerationController.php:95
+* @see app/Http/Controllers/RecipeGenerationController.php:71
 * @route '/recipes/generated'
 */
 saveGeneratedRecipeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -225,7 +225,7 @@ saveGeneratedRecipe.form = saveGeneratedRecipeForm
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::getGenerationStatus
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 export const getGenerationStatus = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -240,7 +240,7 @@ getGenerationStatus.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::getGenerationStatus
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 getGenerationStatus.url = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -267,7 +267,7 @@ getGenerationStatus.url = (args: { generationId: string | number } | [generation
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::getGenerationStatus
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 getGenerationStatus.get = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -277,7 +277,7 @@ getGenerationStatus.get = (args: { generationId: string | number } | [generation
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::getGenerationStatus
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 getGenerationStatus.head = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -287,7 +287,7 @@ getGenerationStatus.head = (args: { generationId: string | number } | [generatio
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::getGenerationStatus
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 const getGenerationStatusForm = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -297,7 +297,7 @@ const getGenerationStatusForm = (args: { generationId: string | number } | [gene
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::getGenerationStatus
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 getGenerationStatusForm.get = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -307,7 +307,7 @@ getGenerationStatusForm.get = (args: { generationId: string | number } | [genera
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::getGenerationStatus
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 getGenerationStatusForm.head = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

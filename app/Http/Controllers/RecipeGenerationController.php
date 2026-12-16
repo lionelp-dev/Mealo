@@ -28,30 +28,6 @@ class RecipeGenerationController extends Controller
 {
     use HasAuthenticatedUser;
 
-    public function generateRecipePreview(
-        RecipeAIGenerationRequestData $recipeAIGenerationRequestData,
-        RecipePrefillAction $recipePrefillAction,
-    ): Response|RedirectResponse {
-        try {
-            Gate::authorize('create', Recipe::class);
-
-            $prompt = $recipeAIGenerationRequestData->prompt ?? $recipeAIGenerationRequestData->message['content'] ?? null;
-            if (! is_string($prompt) || trim($prompt) === '') {
-                throw new \InvalidArgumentException('A recipe description is required.');
-            }
-
-            $recipe = $recipePrefillAction->execute($prompt);
-
-            session()->flash('success', RecipePrefilledMessage::message());
-
-            return Inertia::render('recipe/create', [
-                'generated_recipe' => $recipe,
-            ]);
-        } catch (\Exception) {
-            return back()->with('error', RecipeGenerationFailedMessage::message());
-        }
-    }
-
     public function generateRecipes(
         RecipeDiscoveryRequestData $recipeDiscoveryRequestData,
         RecipeDiscoveryJobState $recipeDiscoveryJobState,
@@ -106,6 +82,30 @@ class RecipeGenerationController extends Controller
 
             return to_route('recipes.index', ['recipe' => $recipe->id], 303);
         } catch (\Exception $exception) {
+            return back()->with('error', RecipeGenerationFailedMessage::message());
+        }
+    }
+
+    public function generateRecipePreview(
+        RecipeAIGenerationRequestData $recipeAIGenerationRequestData,
+        RecipePrefillAction $recipePrefillAction,
+    ): Response|RedirectResponse {
+        try {
+            Gate::authorize('create', Recipe::class);
+
+            $prompt = $recipeAIGenerationRequestData->prompt ?? $recipeAIGenerationRequestData->message['content'] ?? null;
+            if (! is_string($prompt) || trim($prompt) === '') {
+                throw new \InvalidArgumentException('A recipe description is required.');
+            }
+
+            $recipe = $recipePrefillAction->execute($prompt);
+
+            session()->flash('success', RecipePrefilledMessage::message());
+
+            return Inertia::render('recipe/create', [
+                'generated_recipe' => $recipe,
+            ]);
+        } catch (\Exception) {
             return back()->with('error', RecipeGenerationFailedMessage::message());
         }
     }

@@ -32,9 +32,9 @@ class RequestJournal
         if ($status >= 500) {
             Log::error('HTTP request completed', $context);
         } elseif ($status >= 400) {
-            Log::warning('HTTP request completed',$context);
+            Log::warning('HTTP request completed', $context);
         } else {
-            Log::info('HTTP request completed',$context);
+            Log::info('HTTP request completed', $context);
         }
 
         return $response;

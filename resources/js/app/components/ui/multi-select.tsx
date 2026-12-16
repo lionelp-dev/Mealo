@@ -1,113 +1,120 @@
-import { Typography } from '@/app/components/Typography';
-import { cn } from '@/app/lib/';
-import * as Checkbox from '@radix-ui/react-checkbox';
+import { Checkbox } from './checkbox';
 import * as Popover from '@radix-ui/react-popover';
-import { CheckIcon, X } from 'lucide-react';
-import React, { useState } from 'react';
+import { ChevronDown, type LucideIcon } from 'lucide-react';
+import { useId, useState, type ReactNode } from 'react';
 
-interface Option {
-  value: string;
-  label: string;
-}
+type TriggerProps = { label: string; icon: LucideIcon };
 
-interface MultiSelectProps {
-  options: Option[];
-  value: string[];
-  onValueChange: (value: string[]) => void;
-  placeholder?: string;
-  className?: string;
-}
-
-export const MultiSelect: React.FC<MultiSelectProps> = ({
-  options,
-  value,
-  onValueChange,
-  className = '',
-  placeholder = '',
-}) => {
-  const [open, setOpen] = useState(false);
-
-  const handleCheckboxChange = (optionValue: string, checked: boolean) => {
-    if (checked) {
-      onValueChange([...value, optionValue]);
-    } else {
-      onValueChange(value.filter((v) => v !== optionValue));
-    }
-  };
-
-  const selectedLabels = options.filter((option) =>
-    value.includes(option.value),
-  );
+export function SelectionPopover({
+  label,
+  icon: Icon,
+  open: controlledOpen,
+  onOpenChange: onControlledOpenChange,
+  children,
+}: TriggerProps & {
+  children: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}) {
+  const [localOpen, setLocalOpen] = useState(false);
+  const setOpen = onControlledOpenChange ?? setLocalOpen;
 
   return (
-    <Popover.Root open={open} onOpenChange={setOpen}>
+    <Popover.Root open={controlledOpen ?? localOpen} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
         <button
-          className={cn('select w-full appearance-none', className)}
-          aria-expanded={open}
+          type="button"
+          className="flex h-11 w-full min-w-0 items-center gap-2 rounded-lg border border-base-300 bg-base-100 px-3 text-left text-sm text-secondary focus-visible:outline-2"
         >
-          <Typography
-            as="span"
-            variant="body-sm"
-            tone="inherit"
-            className="flex gap-2 truncate text-left"
-          >
-            {selectedLabels.length > 0 ? (
-              selectedLabels.map((option, index) => (
-                <div
-                  key={index}
-                  onClick={() => handleCheckboxChange(option.value, false)}
-                  className="badge badge-secondary"
-                >
-                  {option.label}
-                  <X size={14} />
-                </div>
-              ))
-            ) : (
-              <Typography as="span" variant="body-sm" tone="inherit">
-                {placeholder}
-              </Typography>
-            )}
-          </Typography>
+          <Icon size={16} className="shrink-0" />
+          <span className="flex-1 truncate">{label}</span>
+          <ChevronDown size={15} className="shrink-0" />
         </button>
       </Popover.Trigger>
-
       <Popover.Portal>
         <Popover.Content
-          className="z-50 max-h-60 w-[var(--radix-popover-trigger-width)] overflow-auto rounded-md border border-base-300 bg-base-100 p-2 shadow-lg"
+          aria-label={label}
+          onPointerLeave={(event) => {
+            if (event.pointerType === 'mouse') {
+              setOpen(false);
+            }
+          }}
+          side="bottom"
+          avoidCollisions={true}
           sideOffset={4}
+          collisionPadding={8}
+          className="z-50 max-h-[var(--radix-popover-content-available-height)] w-[max(15rem,var(--radix-popover-trigger-width))] max-w-[var(--radix-popover-content-available-width)] overflow-auto rounded-lg border border-base-300 bg-base-100 p-2 text-sm text-secondary shadow-lg"
         >
-          <div className="space-y-2">
-            {options.map((option) => (
-              <div
-                key={option.value}
-                className="flex items-center space-x-2 rounded p-1 hover:bg-base-200"
-              >
-                <Typography
-                  as="label"
-                  variant="label"
-                  className="flex flex-1 cursor-pointer items-center gap-3 select-none"
-                >
-                  <Checkbox.Root
-                    checked={value.includes(option.value)}
-                    onCheckedChange={(checked) =>
-                      handleCheckboxChange(option.value, checked === true)
-                    }
-                    className="flex h-4 w-4 items-center justify-center rounded border border-base-300 focus:outline-none data-[state=checked]:border-success data-[state=checked]:bg-success"
-                  >
-                    <Checkbox.Indicator>
-                      <CheckIcon className="h-3 w-3 text-success-content" />
-                    </Checkbox.Indicator>
-                  </Checkbox.Root>
-                  {option.label}
-                </Typography>
-              </div>
-            ))}
-          </div>
+          {children}
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
   );
+}
+
+type OptionsProps<T extends string> = {
+  options: readonly { value: T; label: string }[];
+  value: readonly T[];
+  onValueChange: (value: T[]) => void;
 };
 
-export type { MultiSelectProps, Option };
+export function SelectionOption({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: () => void;
+}) {
+  const id = useId();
+  return (
+    <label
+      htmlFor={id}
+      className="flex min-w-0 cursor-pointer items-center justify-between gap-4 px-4 py-1 transition-colors select-none hover:bg-base-300/30"
+    >
+      <span>{label}</span>
+      <Checkbox id={id} checked={checked} onCheckedChange={onChange} />
+    </label>
+  );
+}
+
+export function CheckboxOptions<T extends string>({
+  options,
+  value,
+  onValueChange,
+}: OptionsProps<T>) {
+  return (
+    <div className="divide-y divide-base-300/40">
+      {options.map((option) => {
+        const checked = value.includes(option.value);
+        return (
+          <SelectionOption
+            key={option.value}
+            label={option.label}
+            checked={checked}
+            onChange={() =>
+              onValueChange(
+                checked
+                  ? value.filter((item) => item !== option.value)
+                  : [...value, option.value],
+              )
+            }
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+export function MultiSelect<T extends string>({
+  label,
+  icon,
+  ...props
+}: TriggerProps & OptionsProps<T>) {
+  return (
+    <SelectionPopover label={label} icon={icon}>
+      <CheckboxOptions {...props} />
+    </SelectionPopover>
+  );
+}

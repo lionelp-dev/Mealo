@@ -23,6 +23,7 @@ export default class RecipesSeedBook extends BaseCommand {
       { RecipeBookRepository },
       { RecipeRepository },
       { RecipeGenerationUseCase },
+      { recipeGenerationRequestSchema },
     ] = await Promise.all([
       import('@adonisjs/lucid/services/db'),
       import('#start/env'),
@@ -30,6 +31,7 @@ export default class RecipesSeedBook extends BaseCommand {
       import('../app/repositories/recipe_book_repository.ts'),
       import('../app/repositories/recipe_repository.ts'),
       import('../app/use_cases/recipe_generation_use_case.ts'),
+      import('../app/data/requests/recipe/recipe_generation.request.schema.ts'),
     ])
 
     if (!env.get('OPENROUTER_API_KEY')) {
@@ -90,10 +92,9 @@ export default class RecipesSeedBook extends BaseCommand {
 
       for (let batch = 0; batch < RECIPE_BOOK_SEED_BATCH_COUNT; batch += 1) {
         this.logger.info(`Génération du lot ${batch + 1}/${RECIPE_BOOK_SEED_BATCH_COUNT}`)
-        const result = await generationUseCase.execute({
-          prompt: RECIPE_BOOK_SEED_PROMPT,
-          selectedMealTimes: [],
-        })
+        const result = await generationUseCase.execute(
+          recipeGenerationRequestSchema.parse({ prompt: RECIPE_BOOK_SEED_PROMPT })
+        )
         await recipeBookRepository.write(result.recipes)
       }
     } finally {

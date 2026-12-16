@@ -1,5 +1,6 @@
 import { MealTimeResource, TagResource } from '../data/resources/recipe/types';
 import { RecipesFilterOption } from './recipes-filter-option';
+import { SelectionCountBadge } from './ui/selection-count-badge';
 import { Typography } from '@/app/components/Typography';
 import { useRecipesMultiSelectStore } from '@/app/features/recipes/stores/use-recipes-multi-select-store';
 import { cn } from '@/app/lib/';
@@ -109,19 +110,11 @@ export function RecipesFiltersPopover({
           <Typography as="span" variant="body-sm" tone="inherit">
             {label ?? t('recipes.filters.advanced', 'Filtres avancés')}
           </Typography>
-          {showActiveCount && activeFilters.length > 0 && (
-            <Typography
-              as="span"
-              variant="caption"
-              tone="inherit"
-              weight="semibold"
-              className={cn(
-                'flex h-5 min-w-5 items-center justify-center rounded-full bg-secondary px-1.5 text-secondary-content',
-                !compact && 'min-lg:hidden',
-              )}
-            >
-              {activeFilters.length}
-            </Typography>
+          {showActiveCount && (
+            <SelectionCountBadge
+              count={activeFilters.length}
+              className={compact ? undefined : 'min-lg:hidden'}
+            />
           )}
         </button>
       </Popover.Trigger>

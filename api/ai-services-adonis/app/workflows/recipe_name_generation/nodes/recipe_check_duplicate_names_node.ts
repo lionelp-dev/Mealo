@@ -1,3 +1,4 @@
+import { recipeNameRequestSchema } from '../../../data/requests/recipe/recipe_name_generation.request.schema.ts'
 import type { GraphNode } from '@langchain/langgraph'
 import { inject } from '@adonisjs/core'
 import { type RecipeNameGenerationState } from '../recipe_name_generation_state.ts'
@@ -37,10 +38,7 @@ export class RecipeCheckDuplicateNamesNode {
       const normalizedName = RecipeRepository.normalizeRecipeName(recipeNameResult.name)
 
       if (existingNameSet.has(normalizedName) || acceptedNameSet.has(normalizedName)) {
-        pendingRequests.push({
-          prompt: recipeNameResult.prompt,
-          requiredMealTimeSlug: recipeNameResult.requiredMealTimeSlug,
-        })
+        pendingRequests.push(recipeNameRequestSchema.parse(recipeNameResult))
         rejectedRecipeNames.push(recipeNameResult.name)
         continue
       }
