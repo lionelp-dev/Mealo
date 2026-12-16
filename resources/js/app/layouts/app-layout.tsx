@@ -24,10 +24,7 @@ export default ({
       headerRightContent={headerRightContent}
       {...headerLeftContentProps}
     >
-      {children}
-      <Toast.Portal>
-        <Toast flash={flash} />
-      </Toast.Portal>
+      <Toast flash={flash}>{children}</Toast>
     </AppLayoutTemplate>
   );
 };

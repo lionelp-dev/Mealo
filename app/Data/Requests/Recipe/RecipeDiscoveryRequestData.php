@@ -10,10 +10,14 @@ class RecipeDiscoveryRequestData extends Data
 {
     /**
      * @param  list<string>  $meal_times
+     * @param  list<string>  $styles
      */
     public function __construct(
-        public string $prompt,
+        public ?string $prompt = null,
         public array $meal_times = [],
+        public ?string $diet = null,
+        public array $styles = [],
+        public ?string $effort = null,
     ) {}
 
     /**
@@ -22,8 +26,12 @@ class RecipeDiscoveryRequestData extends Data
     public static function rules(): array
     {
         return [
-            'prompt' => 'required|string|min:3|max:5000',
-            'meal_times' => 'sometimes|array|max:4',
+            'prompt' => 'nullable|string|max:5000',
+            'diet' => 'nullable|string|max:5000',
+            'styles' => 'sometimes|array|list|max:6',
+            'styles.*' => 'string|max:5000|distinct',
+            'effort' => 'nullable|string|max:5000',
+            'meal_times' => 'sometimes|array|list|max:4',
             'meal_times.*' => ['string', Rule::in(MealTimeEnum::values()), 'distinct'],
         ];
     }

@@ -27,65 +27,52 @@ export class RecipeGenerationUseCase extends RecipeGenerationBase {
   async execute(input: RecipeGenerationRequest): Promise<RecipeGenerationResponse> {
     const startedAt = performance.now()
 
-    try {
-      this.recipeRepository.validateUserId?.(input.userId)
+    this.recipeRepository.validateUserId?.(input.userId)
 
-      const { acceptedRecipeNames, modelResponses } = await this.recipeNameGenerationGraph.execute({
-        prompt: input.prompt,
-        selectedMealTimes: input.selectedMealTimes ?? [],
-        userId: input.userId,
-      })
+    const { acceptedRecipeNames, modelResponses } =
+      await this.recipeNameGenerationGraph.execute(input)
 
-      if (acceptedRecipeNames.length !== RECIPE_GENERATION_BATCH_SIZE) {
-        throw new Error('Le batch de noms de recettes est incomplet.')
-      }
-
-      const recipeGenerationResults = await this.recipeGenerationGraph.execute(
-        acceptedRecipeNames.map((candidate) => ({
-          prompt: candidate.prompt,
-          generatedRecipeName: candidate.name,
-          requiredMealTimeSlug: candidate.requiredMealTimeSlug,
-        }))
-      )
-
-      const generationCostAggregator = new GenerationCostAggregator([
-        'recipe_names',
-        'recipes',
-        'images',
-      ])
-
-      for (const response of modelResponses) {
-        generationCostAggregator.add('recipe_names', textUsage(response.raw.response_metadata))
-      }
-
-      for (const recipeResult of recipeGenerationResults) {
-        if (recipeResult instanceof Error) continue
-
-        if (recipeResult.recipe) {
-          generationCostAggregator.add(
-            'recipes',
-            textUsage(recipeResult.recipe.raw.response_metadata)
-          )
-        }
-        if (recipeResult.image) {
-          generationCostAggregator.add('images', {
-            model: env.get('OPENROUTER_IMAGE_MODEL'),
-            cost: recipeResult.image.usage.cost,
-            total_tokens: recipeResult.image.usage.total_tokens,
-          })
-        }
-      }
-
-      const costs = generationCostAggregator.build()
-
-      const result = {
-        ...this.resultBuilder.build(input.userId, recipeGenerationResults, costs),
-        durationMs: Math.round(performance.now() - startedAt),
-      }
-
-      return result
-    } catch (error) {
-      throw error
+    if (acceptedRecipeNames.length !== RECIPE_GENERATION_BATCH_SIZE) {
+      throw new Error('Le batch de noms de recettes est incomplet.')
     }
+
+    const recipeGenerationResults = await this.recipeGenerationGraph.execute(acceptedRecipeNames)
+
+    const generationCostAggregator = new GenerationCostAggregator([
+      'recipe_names',
+      'recipes',
+      'images',
+    ])
+
+    for (const response of modelResponses) {
+      generationCostAggregator.add('recipe_names', textUsage(response.raw.response_metadata))
+    }
+
+    for (const recipeResult of recipeGenerationResults) {
+      if (recipeResult instanceof Error) continue
+
+      if (recipeResult.recipe) {
+        generationCostAggregator.add(
+          'recipes',
+          textUsage(recipeResult.recipe.raw.response_metadata)
+        )
+      }
+      if (recipeResult.image) {
+        generationCostAggregator.add('images', {
+          model: env.get('OPENROUTER_IMAGE_MODEL'),
+          cost: recipeResult.image.usage.cost,
+          total_tokens: recipeResult.image.usage.total_tokens,
+        })
+      }
+    }
+
+    const costs = generationCostAggregator.build()
+
+    const result = {
+      ...this.resultBuilder.build(input.userId, recipeGenerationResults, costs),
+      durationMs: Math.round(performance.now() - startedAt),
+    }
+
+    return result
   }
 }

@@ -1,10 +1,21 @@
+import type { RecipeGenerationRequest } from '../data/requests/recipe/recipe_generation.request.schema.ts'
+import type { RecipeNameRequest } from '../data/requests/recipe/recipe_name_generation.request.schema.ts'
 import { RECIPE_GENERATION_BATCH_SIZE, RECIPE_METADATA } from '../constants.ts'
 import type { MealTime } from '../constants.ts'
 
 export class RecipeNameRequestFactory {
-  create(prompt: string, selectedMealTimes: MealTime[]) {
+  create({
+    prompt,
+    diet,
+    styles,
+    effort,
+    selectedMealTimes,
+  }: RecipeGenerationRequest): RecipeNameRequest[] {
     return Array.from({ length: RECIPE_GENERATION_BATCH_SIZE }, (_, index) => ({
       prompt,
+      diet,
+      styles,
+      effort,
       requiredMealTimeSlug: this.getMealTimeSlug(index, selectedMealTimes),
     }))
   }

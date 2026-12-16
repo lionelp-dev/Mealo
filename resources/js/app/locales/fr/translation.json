@@ -112,6 +112,85 @@
         "pageTitle": "Tableau de bord"
     },
     "recipes": {
+        "discovery": {
+            "title": "Mode découverte",
+            "description": "Explorez des recettes personnalisées avec l’IA et ajoutez vos coups de cœur à votre carnet.",
+            "criteria": {
+                "title": "Qu'est-ce qui vous ferait plaisir ?",
+                "description": "Laissez vos envies vous inspirer de nouvelles recettes.",
+                "prompt": "Une envie particulière ?",
+                "placeholder": "Décrivez ce que vous aimeriez manger...",
+                "inspiration": "Ou besoin d’inspiration ?",
+                "selections_zero": "Choix multiples",
+                "selections_one": "{{count}} sélection",
+                "selections_other": "{{count}} sélections",
+                "refine": "Affiner ma découverte",
+                "mealTime": "Moment de repas",
+                "allMeals": "Tous les repas",
+                "effort": "Effort de cuisine",
+                "diet": "Alimentation",
+                "hint": "Vous pouvez découvrir des recettes sans renseigner de critères."
+            },
+            "actions": {
+                "generate": "Découvrir des recettes",
+                "surprise": "Surprenez-moi",
+                "refine": "Modifier les critères",
+                "saving": "Ajout…",
+                "saveLong": "Ajouter au carnet",
+                "save": "Ajouter",
+                "skip": "Passer",
+                "resume": "Reprendre",
+                "discover": "Découvrir des recettes avec l’IA",
+                "discoverShort": "Découvrir avec l’IA",
+                "quitDiscovery": "Quitter la découverte"
+            },
+            "result": {
+                "noImage": "Image indisponible",
+                "ai": "Suggestion IA",
+                "duration": "{{minutes}} min"
+            },
+            "loading": {
+                "title": "Votre sélection prend forme…",
+                "description": "Nous préparons de nouvelles recettes à vous faire découvrir.",
+                "label": "Chargement en cours",
+                "progress": "Préparation des recettes et de leurs visuels"
+            },
+            "paused": {
+                "title": "Mode découverte en pause",
+                "description": "Votre suggestion et vos critères sont conservés pendant que vous consultez cette recette."
+            },
+            "confirmation": "Quitter la découverte abandonnera votre demande et vos critères. Continuer ?",
+            "errors": {
+                "generation_failed": "La génération des recettes a échoué.",
+                "generation_interrupted": "La génération des recettes a été interrompue.",
+                "job_not_created": "Le serveur n’a pas démarré la génération.",
+                "polling_failed": "Impossible de suivre la génération des recettes.",
+                "missing_pool": "Le serveur n’a retourné aucune proposition.",
+                "empty_pool": "Aucune proposition n’a pu être générée. Réessayez dans quelques instants.",
+                "save_failed": "La recette n’a pas pu être sauvegardée.",
+                "save_interrupted": "La sauvegarde de la recette a été interrompue.",
+                "save_not_confirmed": "Le serveur n’a pas confirmé l’enregistrement de la recette."
+            },
+            "diets": {
+                "vegetarian": "Végétarien",
+                "vegan": "Végan",
+                "glutenFree": "Sans gluten",
+                "dairyFree": "Sans produits laitiers"
+            },
+            "efforts": {
+                "quick": "Rapide et simple",
+                "noCooking": "Sans cuisson",
+                "simmer": "À mijoter"
+            },
+            "styles": {
+                "gourmet": "Gourmand",
+                "comfort": "Réconfortant",
+                "fresh": "Frais et léger",
+                "spicy": "Épicé",
+                "balanced": "Équilibré",
+                "original": "Original"
+            }
+        },
         "title": "Recettes",
         "pageTitle": "Mes recettes",
         "create": {
@@ -131,9 +210,6 @@
             "createButton": "Créer une recette",
             "bookTitle": "Mes recettes",
             "viewButton": "Voir mes recettes",
-            "quitDiscovery": "Quitter la découverte",
-            "discoverShort": "Découvrir avec l’IA",
-            "discover": "Découvrir des recettes avec l’IA",
             "filters": "Filtres",
             "clearFilters": "Effacer les filtres",
             "empty": "Aucune recette pour le moment.",

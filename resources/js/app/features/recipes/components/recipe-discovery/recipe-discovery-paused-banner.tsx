@@ -1,7 +1,13 @@
 import { Typography } from '@/app/components/Typography';
 import { Sparkles } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
-export function DiscoveryPausedBanner({ onResume }: { onResume: () => void }) {
+export function RecipeDiscoveryPausedBanner({
+  onResume,
+}: {
+  onResume: () => void;
+}) {
+  const { t } = useTranslation();
   return (
     <button
       type="button"
@@ -18,7 +24,7 @@ export function DiscoveryPausedBanner({ onResume }: { onResume: () => void }) {
             weight="semibold"
             className="block"
           >
-            Mode découverte en pause
+            {t('recipes.discovery.paused.title')}
           </Typography>
           <Typography
             as="span"
@@ -26,8 +32,7 @@ export function DiscoveryPausedBanner({ onResume }: { onResume: () => void }) {
             tone="inherit"
             className="mt-0.5 block"
           >
-            Votre suggestion et vos critères sont conservés pendant que vous
-            consultez cette recette.
+            {t('recipes.discovery.paused.description')}
           </Typography>
         </span>
       </span>
@@ -38,7 +43,7 @@ export function DiscoveryPausedBanner({ onResume }: { onResume: () => void }) {
         weight="semibold"
         className="shrink-0 underline"
       >
-        Reprendre
+        {t('recipes.discovery.actions.resume')}
       </Typography>
     </button>
   );

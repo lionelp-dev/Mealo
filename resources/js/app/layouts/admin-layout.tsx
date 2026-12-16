@@ -25,9 +25,7 @@ export default ({
       {...headerLeftContentProps}
     >
       {children}
-      <Toast.Portal>
-        <Toast flash={flash} />
-      </Toast.Portal>
+      <Toast flash={flash} />
     </AdminSidebarLayout>
   );
 };

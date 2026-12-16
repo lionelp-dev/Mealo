@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 export const status = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ status.definition = {
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 status.url = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions) => {
@@ -43,7 +43,7 @@ status.url = (args: { generationId: string | number } | [generationId: string | 
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 status.get = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -53,7 +53,7 @@ status.get = (args: { generationId: string | number } | [generationId: string | 
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 status.head = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -63,7 +63,7 @@ status.head = (args: { generationId: string | number } | [generationId: string |
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 const statusForm = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -73,7 +73,7 @@ const statusForm = (args: { generationId: string | number } | [generationId: str
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 statusForm.get = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -83,7 +83,7 @@ statusForm.get = (args: { generationId: string | number } | [generationId: strin
 
 /**
 * @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:82
+* @see app/Http/Controllers/RecipeGenerationController.php:58
 * @route '/recipes/generations/{generationId}/status'
 */
 statusForm.head = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
