@@ -55,7 +55,7 @@ class AdminSeeder extends Seeder
         $recipe = Recipe::query()->first();
 
         if (! $recipe) {
-            new RecipeAIGenerationSeeder($admin, true)->run();
+            new StarterRecipesSeeder($admin, true)->run();
         }
     }
 }

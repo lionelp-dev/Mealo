@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Actions\Recipes\RecipeDiscoveryJobState;
+use App\Actions\Recipes\RecipesGenerationJobState;
 use App\Actions\Recipes\RecipeImageAIGenerationAction;
 use App\Actions\Recipes\RecipePrefillAction;
 use App\Actions\Recipes\RecipeStoreAction;
 use App\Data\Requests\Recipe\RecipeAIGeneratedStoreRequestData;
-use App\Data\Requests\Recipe\RecipeAIGenerationRequestData;
-use App\Data\Requests\Recipe\RecipeDiscoveryRequestData;
+use App\Data\Requests\Recipe\RecipePrefillRequestData;
+use App\Data\Requests\Recipe\RecipesGenerationRequestData;
 use App\Data\Requests\Recipe\RecipeImageAIGenerationRequestData;
 use App\Http\Controllers\Concerns\HasAuthenticatedUser;
-use App\Jobs\RecipeDiscoveryJob;
-use App\Messages\Recipe\RecipeGenerationFailedMessage;
+use App\Jobs\RecipesGenerationJob;
+use App\Messages\Recipe\RecipesGenerationFailedMessage;
 use App\Messages\Recipe\RecipeImageGeneratedMessage;
 use App\Messages\Recipe\RecipeImageGenerationFailedMessage;
 use App\Messages\Recipe\RecipePrefilledMessage;
@@ -24,48 +24,48 @@ use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
 
-class RecipeGenerationController extends Controller
+class RecipesGenerationController extends Controller
 {
     use HasAuthenticatedUser;
 
     public function generateRecipes(
-        RecipeDiscoveryRequestData $recipeDiscoveryRequestData,
-        RecipeDiscoveryJobState $recipeDiscoveryJobState,
+        RecipesGenerationRequestData $recipesGenerationRequestData,
+        RecipesGenerationJobState $recipesGenerationJobState,
     ): Response|RedirectResponse {
         try {
             Gate::authorize('create', Recipe::class);
 
             $user = $this->authenticatedUser();
-            $discoveryId = $recipeDiscoveryJobState->queue($user->id);
+            $recipesGenerationId = $recipesGenerationJobState->queue($user->id);
 
-            RecipeDiscoveryJob::dispatch(
-                $discoveryId,
+            RecipesGenerationJob::dispatch(
+                $recipesGenerationId,
                 $user->id,
-                $recipeDiscoveryRequestData,
-            )->onQueue(RecipeDiscoveryJob::QUEUE);
+                $recipesGenerationRequestData,
+            )->onQueue(RecipesGenerationJob::QUEUE);
 
             return Inertia::render('recipe/index', [
                 'discovery_job' => [
-                    'id' => $discoveryId,
+                    'id' => $recipesGenerationId,
                     'status' => 'queued',
                 ],
             ]);
         } catch (\Exception $exception) {
-            return back()->with('error', RecipeGenerationFailedMessage::message());
+            return back()->with('error', RecipesGenerationFailedMessage::message());
         }
     }
 
     public function getGenerationStatus(
-        string $generationId,
-        RecipeDiscoveryJobState $recipeDiscoveryJobState,
+        string $recipesGenerationId,
+        RecipesGenerationJobState $recipesGenerationJobState,
     ): JsonResponse {
         Gate::authorize('create', Recipe::class);
 
-        $state = $recipeDiscoveryJobState->forUser($generationId, $this->authenticatedUser()->id);
+        $recipesGenerationState = $recipesGenerationJobState->forUser($recipesGenerationId, $this->authenticatedUser()->id);
 
-        abort_unless($state !== null, 404);
+        abort_unless($recipesGenerationState !== null, 404);
 
-        return response()->json($state);
+        return response()->json($recipesGenerationState);
     }
 
     public function saveGeneratedRecipe(
@@ -82,23 +82,18 @@ class RecipeGenerationController extends Controller
 
             return to_route('recipes.index', ['recipe' => $recipe->id], 303);
         } catch (\Exception $exception) {
-            return back()->with('error', RecipeGenerationFailedMessage::message());
+            return back()->with('error', RecipesGenerationFailedMessage::message());
         }
     }
 
     public function generateRecipePreview(
-        RecipeAIGenerationRequestData $recipeAIGenerationRequestData,
+        RecipePrefillRequestData $recipePrefillRequestData,
         RecipePrefillAction $recipePrefillAction,
     ): Response|RedirectResponse {
         try {
             Gate::authorize('create', Recipe::class);
 
-            $prompt = $recipeAIGenerationRequestData->prompt ?? $recipeAIGenerationRequestData->message['content'] ?? null;
-            if (! is_string($prompt) || trim($prompt) === '') {
-                throw new \InvalidArgumentException('A recipe description is required.');
-            }
-
-            $recipe = $recipePrefillAction->execute($prompt);
+            $recipe = $recipePrefillAction->execute($recipePrefillRequestData->prompt);
 
             session()->flash('success', RecipePrefilledMessage::message());
 
@@ -106,7 +101,7 @@ class RecipeGenerationController extends Controller
                 'generated_recipe' => $recipe,
             ]);
         } catch (\Exception) {
-            return back()->with('error', RecipeGenerationFailedMessage::message());
+            return back()->with('error', RecipesGenerationFailedMessage::message());
         }
     }
 

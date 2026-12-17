@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Actions\Recipes\RecipeGenerateStarterPackAction;
+use App\Actions\Recipes\StarterRecipesDispatchAction;
 use App\Models\MealTime;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -76,7 +76,7 @@ class HandleInertiaRequests extends Middleware
                 }
 
                 $expectedStarterRecipesCount = MealTime::query()->count()
-                    * RecipeGenerateStarterPackAction::SIGNUP_RECIPES_PER_MEAL_TIME;
+                    * StarterRecipesDispatchAction::RECIPES_PER_MEAL_TIME;
                 $currentRecipeCount = $user->recipes()->count();
                 $remainingStarterRecipesCount = max(0, $expectedStarterRecipesCount - $currentRecipeCount);
 

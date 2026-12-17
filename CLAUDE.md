@@ -65,7 +65,7 @@ app/
     PlannedMeal/   # PlannedMealStoreAction, PlannedMealDestroyAction, PlannedMealWeekQueryAction,
                    # PlannedMealUpdateAction, PlannedMealGeneratePlanAction
     Recipes/       # RecipeStoreAction, RecipeUpdateAction, RecipeDestroyAction,
-                   # RecipeAIGenerationAction, RecipeImageAIGenerationAction,
+                   # StarterRecipesGenerationAction, RecipeImageAIGenerationAction,
                    # RecipeUploadImageAction, RecipeImageDeleteAction,
                    # RecipeSyncIngredientsAction, RecipeSyncTagsAction,
                    # RecipeSyncMealTimesAction, RecipeSyncStepsAction,
@@ -142,7 +142,7 @@ The active workspace is stored in session (`current_workspace_id`). `WorkspaceGe
 
 ### AI features
 
-`RecipeAIGenerationAction` calls `gpt-4o-mini` with function calling to generate a complete `RecipeStoreRequestData` from a text prompt. The function schema enforces valid `Unit` enum values and correct `MealTime` IDs.
+`StarterRecipesGenerationAction` sends the starter payload through `StarterRecipesClient` and validates each generated recipe with `RecipeAIGeneratedStoreRequestData`. `RecipesGenerationAction` handles user-requested batches and `RecipePrefillAction` handles form previews.
 
 `AIMealPlanningService` / `PlannedMealGeneratePlanAction` calls `gemini-3-flash-preview` with function calling. It samples up to 25 random recipes, groups them by meal time (breakfast/lunch/dinner/snack), and asks the AI to produce a plan for N days. The action deletes existing planned meals for the period inside a DB transaction before inserting the new ones.
 

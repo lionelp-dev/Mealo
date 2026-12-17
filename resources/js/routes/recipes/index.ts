@@ -611,8 +611,8 @@ imageForm.head = (args: { recipe: string | { id: string } } | [recipe: string | 
 image.form = imageForm
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generate
-* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @see \App\Http\Controllers\RecipesGenerationController::generate
+* @see app/Http/Controllers/RecipesGenerationController.php:31
 * @route '/recipes/generate'
 */
 export const generate = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -626,8 +626,8 @@ generate.definition = {
 } satisfies RouteDefinition<["post"]>
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generate
-* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @see \App\Http\Controllers\RecipesGenerationController::generate
+* @see app/Http/Controllers/RecipesGenerationController.php:31
 * @route '/recipes/generate'
 */
 generate.url = (options?: RouteQueryOptions) => {
@@ -635,8 +635,8 @@ generate.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generate
-* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @see \App\Http\Controllers\RecipesGenerationController::generate
+* @see app/Http/Controllers/RecipesGenerationController.php:31
 * @route '/recipes/generate'
 */
 generate.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -645,8 +645,8 @@ generate.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generate
-* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @see \App\Http\Controllers\RecipesGenerationController::generate
+* @see app/Http/Controllers/RecipesGenerationController.php:31
 * @route '/recipes/generate'
 */
 const generateForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -655,8 +655,8 @@ const generateForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> 
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generate
-* @see app/Http/Controllers/RecipeGenerationController.php:31
+* @see \App\Http\Controllers\RecipesGenerationController::generate
+* @see app/Http/Controllers/RecipesGenerationController.php:31
 * @route '/recipes/generate'
 */
 generateForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -667,8 +667,8 @@ generateForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> =
 generate.form = generateForm
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generateImage
-* @see app/Http/Controllers/RecipeGenerationController.php:113
+* @see \App\Http\Controllers\RecipesGenerationController::generateImage
+* @see app/Http/Controllers/RecipesGenerationController.php:108
 * @route '/recipes/generate-image'
 */
 export const generateImage = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -682,8 +682,8 @@ generateImage.definition = {
 } satisfies RouteDefinition<["post"]>
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generateImage
-* @see app/Http/Controllers/RecipeGenerationController.php:113
+* @see \App\Http\Controllers\RecipesGenerationController::generateImage
+* @see app/Http/Controllers/RecipesGenerationController.php:108
 * @route '/recipes/generate-image'
 */
 generateImage.url = (options?: RouteQueryOptions) => {
@@ -691,8 +691,8 @@ generateImage.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generateImage
-* @see app/Http/Controllers/RecipeGenerationController.php:113
+* @see \App\Http\Controllers\RecipesGenerationController::generateImage
+* @see app/Http/Controllers/RecipesGenerationController.php:108
 * @route '/recipes/generate-image'
 */
 generateImage.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -701,8 +701,8 @@ generateImage.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generateImage
-* @see app/Http/Controllers/RecipeGenerationController.php:113
+* @see \App\Http\Controllers\RecipesGenerationController::generateImage
+* @see app/Http/Controllers/RecipesGenerationController.php:108
 * @route '/recipes/generate-image'
 */
 const generateImageForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -711,8 +711,8 @@ const generateImageForm = (options?: RouteQueryOptions): RouteFormDefinition<'po
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generateImage
-* @see app/Http/Controllers/RecipeGenerationController.php:113
+* @see \App\Http\Controllers\RecipesGenerationController::generateImage
+* @see app/Http/Controllers/RecipesGenerationController.php:108
 * @route '/recipes/generate-image'
 */
 generateImageForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -723,8 +723,8 @@ generateImageForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'pos
 generateImage.form = generateImageForm
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generatePreview
-* @see app/Http/Controllers/RecipeGenerationController.php:89
+* @see \App\Http\Controllers\RecipesGenerationController::generatePreview
+* @see app/Http/Controllers/RecipesGenerationController.php:89
 * @route '/recipes/generate-preview'
 */
 export const generatePreview = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -738,8 +738,8 @@ generatePreview.definition = {
 } satisfies RouteDefinition<["post"]>
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generatePreview
-* @see app/Http/Controllers/RecipeGenerationController.php:89
+* @see \App\Http\Controllers\RecipesGenerationController::generatePreview
+* @see app/Http/Controllers/RecipesGenerationController.php:89
 * @route '/recipes/generate-preview'
 */
 generatePreview.url = (options?: RouteQueryOptions) => {
@@ -747,8 +747,8 @@ generatePreview.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generatePreview
-* @see app/Http/Controllers/RecipeGenerationController.php:89
+* @see \App\Http\Controllers\RecipesGenerationController::generatePreview
+* @see app/Http/Controllers/RecipesGenerationController.php:89
 * @route '/recipes/generate-preview'
 */
 generatePreview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -757,8 +757,8 @@ generatePreview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> =>
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generatePreview
-* @see app/Http/Controllers/RecipeGenerationController.php:89
+* @see \App\Http\Controllers\RecipesGenerationController::generatePreview
+* @see app/Http/Controllers/RecipesGenerationController.php:89
 * @route '/recipes/generate-preview'
 */
 const generatePreviewForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -767,8 +767,8 @@ const generatePreviewForm = (options?: RouteQueryOptions): RouteFormDefinition<'
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::generatePreview
-* @see app/Http/Controllers/RecipeGenerationController.php:89
+* @see \App\Http\Controllers\RecipesGenerationController::generatePreview
+* @see app/Http/Controllers/RecipesGenerationController.php:89
 * @route '/recipes/generate-preview'
 */
 generatePreviewForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

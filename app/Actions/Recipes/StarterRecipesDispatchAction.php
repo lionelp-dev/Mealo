@@ -2,19 +2,19 @@
 
 namespace App\Actions\Recipes;
 
-use App\Data\Requests\Recipe\RecipeAIGenerationRequestData;
-use App\Jobs\RecipeAIGenerationJob;
+use App\Data\Requests\Recipe\StarterRecipesRequestData;
+use App\Jobs\StarterRecipesGenerationJob;
 use App\Models\MealTime;
 use App\Models\User;
 use Illuminate\Support\Facades\Bus;
 
-class RecipeGenerateStarterPackAction
+class StarterRecipesDispatchAction
 {
-    public const SIGNUP_RECIPES_PER_MEAL_TIME = 10;
+    public const RECIPES_PER_MEAL_TIME = 10;
 
     public function execute(
         User $user,
-        int $recipesPerMealTime = self::SIGNUP_RECIPES_PER_MEAL_TIME,
+        int $recipesPerMealTime = self::RECIPES_PER_MEAL_TIME,
         bool $imageGeneration = true,
     ): void {
         $mealTimes = MealTime::query()->orderBy('id')->get(['slug']);
@@ -24,12 +24,12 @@ class RecipeGenerateStarterPackAction
         }
 
         $jobs = $mealTimes->map(
-            fn (MealTime $mealTime): RecipeAIGenerationJob => new RecipeAIGenerationJob(
+            fn (MealTime $mealTime): StarterRecipesGenerationJob => new StarterRecipesGenerationJob(
                 $user->id,
-                RecipeAIGenerationRequestData::validateAndCreate([
+                StarterRecipesRequestData::validateAndCreate([
                     'message' => [
                         'role' => 'user',
-                        'content' => RecipeAIGenerationRequestData::DEFAULT_MESSAGE_CONTENT,
+                        'content' => StarterRecipesRequestData::DEFAULT_MESSAGE_CONTENT,
                     ],
                     'context' => [
                         'meal_time' => $mealTime->slug,
@@ -37,11 +37,11 @@ class RecipeGenerateStarterPackAction
                     ],
                     'image_generation' => $imageGeneration,
                 ]),
-            )->onQueue(RecipeAIGenerationJob::QUEUE),
+            )->onQueue(StarterRecipesGenerationJob::QUEUE),
         )->all();
 
         Bus::chain($jobs)
-            ->onQueue(RecipeAIGenerationJob::QUEUE)
+            ->onQueue(StarterRecipesGenerationJob::QUEUE)
             ->dispatch();
     }
 }

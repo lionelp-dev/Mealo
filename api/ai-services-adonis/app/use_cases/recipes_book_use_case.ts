@@ -18,7 +18,6 @@ export class RecipesBookUseCase extends RecipeGenerationBase {
 
     return {
       recipes,
-      failedRecipeCount: 0,
       costs: new GenerationCostAggregator(['recipe_names', 'recipes', 'images']).build(),
     }
   }

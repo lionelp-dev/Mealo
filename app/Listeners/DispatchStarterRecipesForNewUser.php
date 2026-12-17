@@ -2,14 +2,14 @@
 
 namespace App\Listeners;
 
-use App\Actions\Recipes\RecipeGenerateStarterPackAction;
+use App\Actions\Recipes\StarterRecipesDispatchAction;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 
-class GenerateStarterRecipesForNewUser
+class DispatchStarterRecipesForNewUser
 {
     public function __construct(
-        private readonly RecipeGenerateStarterPackAction $generateStarterPack,
+        private readonly StarterRecipesDispatchAction $starterRecipesDispatchAction,
     ) {}
 
     public function handle(Registered $event): void
@@ -20,9 +20,9 @@ class GenerateStarterRecipesForNewUser
             return;
         }
 
-        $this->generateStarterPack->execute(
+        $this->starterRecipesDispatchAction->execute(
             $user,
-            RecipeGenerateStarterPackAction::SIGNUP_RECIPES_PER_MEAL_TIME,
+            StarterRecipesDispatchAction::RECIPES_PER_MEAL_TIME,
             imageGeneration: true,
         );
     }

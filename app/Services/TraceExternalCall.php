@@ -2,48 +2,32 @@
 
 namespace App\Services;
 
-use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Log;
-use Throwable;
 
 class TraceExternalCall
 {
-    /**
-     * @template T
-     *
-     * @param  callable(): T  $execute
-     * @return T
-     */
-    public function trace(string $service, string $operation, callable $execute): mixed
+    /** @param  array<string, string>  $context */
+    public function completed(array $context, int $startedAt, ?int $status = null): void
     {
-        $startedAt = hrtime(true);
+        Log::log($status !== null && $status >= 400 ? 'warning' : 'info', 'External call completed', [
+            ...$context,
+            'status' => $status,
+            'durationMs' => $this->duration($startedAt),
+        ]);
+    }
 
-        try {
-            $result = $execute();
-            $status = $result instanceof Response ? $result->status() : null;
-            $context = [
-                'service' => $service,
-                'operation' => $operation,
-                'status' => $status,
-                'durationMs' => (int) round((hrtime(true) - $startedAt) / 1_000_000),
-            ];
+    /** @param  array<string, string>  $context */
+    public function failed(array $context, int $startedAt, mixed $reason): void
+    {
+        Log::warning('External call failed', [
+            ...$context,
+            'error' => get_debug_type($reason),
+            'durationMs' => $this->duration($startedAt),
+        ]);
+    }
 
-            if ($status !== null && $status >= 400) {
-                Log::warning('External call completed', $context);
-            } else {
-                Log::info('External call completed', $context);
-            }
-
-            return $result;
-        } catch (Throwable $exception) {
-            Log::warning('External call failed', [
-                'service' => $service,
-                'operation' => $operation,
-                'error' => $exception::class,
-                'durationMs' => (int) round((hrtime(true) - $startedAt) / 1_000_000),
-            ]);
-
-            throw $exception;
-        }
+    private function duration(int $startedAt): int
+    {
+        return (int) round((hrtime(true) - $startedAt) / 1_000_000);
     }
 }

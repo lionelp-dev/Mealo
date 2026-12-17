@@ -33,7 +33,6 @@ export const discoveredRecipeSchema = z.object({
 
 export const recipeDiscoveryPoolSchema = z.object({
   recipes: z.array(discoveredRecipeSchema),
-  failedRecipeCount: z.number().int().nonnegative(),
 });
 
 export const recipeDiscoveryJobStatusSchema = z.discriminatedUnion('status', [

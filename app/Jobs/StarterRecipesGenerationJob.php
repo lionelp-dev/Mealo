@@ -2,9 +2,9 @@
 
 namespace App\Jobs;
 
-use App\Actions\Recipes\RecipeAIGenerationAction;
+use App\Actions\Recipes\StarterRecipesGenerationAction;
 use App\Actions\Recipes\RecipeStoreAction;
-use App\Data\Requests\Recipe\RecipeAIGenerationRequestData;
+use App\Data\Requests\Recipe\StarterRecipesRequestData;
 use App\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -13,7 +13,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
-class RecipeAIGenerationJob implements ShouldQueue
+class StarterRecipesGenerationJob implements ShouldQueue
 {
     use Dispatchable;
     use InteractsWithQueue;
@@ -24,11 +24,11 @@ class RecipeAIGenerationJob implements ShouldQueue
 
     public function __construct(
         public int $userId,
-        public RecipeAIGenerationRequestData $recipeAIGenerationRequestData,
+        public StarterRecipesRequestData $starterRecipesRequestData,
     ) {}
 
     public function handle(
-        RecipeAIGenerationAction $recipeAIGenerationAction,
+        StarterRecipesGenerationAction $starterRecipesGenerationAction,
         RecipeStoreAction $recipeStoreAction,
     ): void {
         try {
@@ -38,14 +38,14 @@ class RecipeAIGenerationJob implements ShouldQueue
                 throw new \Exception('User not found');
             }
 
-            $withImages = $this->recipeAIGenerationRequestData->image_generation ?? false;
-            $recipes = $recipeAIGenerationAction->execute($this->recipeAIGenerationRequestData, $withImages);
+            $withImages = $this->starterRecipesRequestData->image_generation ?? false;
+            $starterRecipesGenerated = $starterRecipesGenerationAction->execute($this->starterRecipesRequestData, $withImages);
 
-            if ($recipes === []) {
+            if ($starterRecipesGenerated === []) {
                 throw new \Exception('No recipe generated from AI response.');
             }
 
-            foreach ($recipes as $generatedRecipe) {
+            foreach ($starterRecipesGenerated as $generatedRecipe) {
                 $recipeStoreAction->execute(
                     $user,
                     $generatedRecipe,

@@ -11,7 +11,6 @@ export type { RecipeGenerationRequest }
 export type RecipeGenerationResponse = {
   recipes: GeneratedRecipe[]
   costs: BatchCosts
-  failedRecipeCount: number
 }
 
 export abstract class RecipeGenerationBase {

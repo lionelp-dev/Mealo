@@ -3,7 +3,7 @@
 namespace Tests\Integration\Actions\Demo;
 
 use App\Actions\Demo\DemoAccountCreateAction;
-use App\Jobs\RecipeAIGenerationJob;
+use App\Jobs\StarterRecipesGenerationJob;
 use App\Models\MealTime;
 use Illuminate\Support\Facades\Bus;
 
@@ -47,7 +47,7 @@ describe('DemoAccountCreateAction', function () {
         app(DemoAccountCreateAction::class)->execute();
 
         Bus::assertChained(
-            array_fill(0, MealTime::query()->count(), RecipeAIGenerationJob::class),
+            array_fill(0, MealTime::query()->count(), StarterRecipesGenerationJob::class),
         );
     });
 });

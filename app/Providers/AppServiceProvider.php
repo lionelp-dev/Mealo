@@ -2,15 +2,13 @@
 
 namespace App\Providers;
 
-use App\Clients\Middleware\AddRequestIdHeaderMiddleware;
-use App\Listeners\GenerateStarterRecipesForNewUser;
+use App\Listeners\DispatchStarterRecipesForNewUser;
 use App\Models\Recipe;
 use App\Models\User;
 use App\Policies\RecipePolicy;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -28,8 +26,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Http::globalRequestMiddleware(new AddRequestIdHeaderMiddleware);
-
         Gate::policy(Recipe::class, RecipePolicy::class);
 
         // Admin panel access is app-wide and not scoped to a workspace, so it is
@@ -39,6 +35,6 @@ class AppServiceProvider extends ServiceProvider
 
         // Seed a brand-new (self-registered) account with a starter pack of
         // AI-generated recipes so meal-plan generation works from day one.
-        Event::listen(Registered::class, GenerateStarterRecipesForNewUser::class);
+        Event::listen(Registered::class, DispatchStarterRecipesForNewUser::class);
     }
 }

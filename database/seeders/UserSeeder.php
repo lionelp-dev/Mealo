@@ -70,9 +70,9 @@ class UserSeeder extends Seeder
 
         $sharedWorkspace->giveViewerPermissions($viewer);
 
-        new RecipeAIGenerationSeeder($owner)->run();
+        new StarterRecipesSeeder($owner)->run();
 
-        new RecipeAIGenerationSeeder($editor)->run();
+        new StarterRecipesSeeder($editor)->run();
 
         */
     }

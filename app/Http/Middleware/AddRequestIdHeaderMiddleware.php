@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Clients\Middleware;
+namespace App\Http\Middleware;
 
 use Illuminate\Support\Facades\Context;
 use Psr\Http\Message\RequestInterface;

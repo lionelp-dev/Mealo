@@ -1,4 +1,3 @@
-import { RECIPE_GENERATION_BATCH_SIZE } from '../constants.ts'
 import type { BatchCosts } from './generation_cost_aggregator.ts'
 import type {
   GeneratedRecipe,
@@ -23,7 +22,6 @@ export class RecipeGenerationResultBuilder {
 
     return {
       recipes,
-      failedRecipeCount: RECIPE_GENERATION_BATCH_SIZE - recipes.length,
       costs,
     }
   }

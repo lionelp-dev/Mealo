@@ -2,6 +2,7 @@
 
 namespace App\Actions\Recipes;
 
+use App\Concerns\DecodesRecipeImages;
 use App\Models\Recipe;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -9,6 +10,8 @@ use RuntimeException;
 
 class RecipeUploadImageAction
 {
+    use DecodesRecipeImages;
+
     public function __construct(
         private RecipeImageDeleteAction $recipeImageDeleteAction
     ) {}
@@ -29,7 +32,7 @@ class RecipeUploadImageAction
         $path = $image->storeAs($directory, $filename, 'recipe_images');
 
         if ($path === false) {
-            throw new \RuntimeException('Failed to store recipe image');
+            throw new RuntimeException('Failed to store recipe image');
         }
 
         // Update recipe with new path
@@ -44,15 +47,7 @@ class RecipeUploadImageAction
             throw new RuntimeException('Generated image data URL is invalid.');
         }
 
-        $contents = base64_decode($matches['data'], true);
-
-        if ($contents === false) {
-            throw new RuntimeException('Generated image data URL contains invalid base64.');
-        }
-
-        if (strlen($contents) > 5 * 1024 * 1024) {
-            throw new RuntimeException('Generated image exceeds 5MB limit.');
-        }
+        $contents = $this->decodeRecipeImage($matches['data']);
 
         ($this->recipeImageDeleteAction)($recipe);
 

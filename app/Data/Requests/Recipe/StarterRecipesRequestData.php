@@ -5,11 +5,8 @@ namespace App\Data\Requests\Recipe;
 use App\Models\IngredientCategory;
 use App\Models\MealTime;
 use Spatie\LaravelData\Data;
-use Spatie\TypeScriptTransformer\Attributes\Optional;
-use Spatie\TypeScriptTransformer\Attributes\TypeScript;
 
-#[TypeScript]
-class RecipeAIGenerationRequestData extends Data
+class StarterRecipesRequestData extends Data
 {
     public const DEFAULT_MESSAGE_CONTENT = 'Génère des recettes variées, réalistes et différentes adaptées au moment du repas demandé.';
 
@@ -18,13 +15,9 @@ class RecipeAIGenerationRequestData extends Data
      * @param  array{meal_time?: string|null, meal_times?: array<int, string>|null, count?: int|null}|null  $context
      */
     public function __construct(
-        #[Optional]
         public ?string $prompt = null,
-        #[Optional]
         public ?array $message = null,
-        #[Optional]
         public ?array $context = null,
-        #[Optional]
         public ?bool $image_generation = false,
     ) {}
 

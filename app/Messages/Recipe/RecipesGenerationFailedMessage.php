@@ -5,7 +5,7 @@ namespace App\Messages\Recipe;
 use App\Concerns\HasDefaultMessage;
 use App\Messages\Message;
 
-class RecipeGenerationFailedMessage extends Message
+class RecipesGenerationFailedMessage extends Message
 {
     use HasDefaultMessage;
 

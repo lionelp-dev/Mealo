@@ -1,92 +1,92 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:58
-* @route '/recipes/generations/{generationId}/status'
+* @see \App\Http\Controllers\RecipesGenerationController::status
+* @see app/Http/Controllers/RecipesGenerationController.php:58
+* @route '/recipes/generations/{recipesGenerationId}/status'
 */
-export const status = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const status = (args: { recipesGenerationId: string | number } | [recipesGenerationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: status.url(args, options),
     method: 'get',
 })
 
 status.definition = {
     methods: ["get","head"],
-    url: '/recipes/generations/{generationId}/status',
+    url: '/recipes/generations/{recipesGenerationId}/status',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:58
-* @route '/recipes/generations/{generationId}/status'
+* @see \App\Http\Controllers\RecipesGenerationController::status
+* @see app/Http/Controllers/RecipesGenerationController.php:58
+* @route '/recipes/generations/{recipesGenerationId}/status'
 */
-status.url = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions) => {
+status.url = (args: { recipesGenerationId: string | number } | [recipesGenerationId: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
-        args = { generationId: args }
+        args = { recipesGenerationId: args }
     }
 
     if (Array.isArray(args)) {
         args = {
-            generationId: args[0],
+            recipesGenerationId: args[0],
         }
     }
 
     args = applyUrlDefaults(args)
 
     const parsedArgs = {
-        generationId: args.generationId,
+        recipesGenerationId: args.recipesGenerationId,
     }
 
     return status.definition.url
-            .replace('{generationId}', parsedArgs.generationId.toString())
+            .replace('{recipesGenerationId}', parsedArgs.recipesGenerationId.toString())
             .replace(/\/+$/, '') + queryParams(options)
 }
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:58
-* @route '/recipes/generations/{generationId}/status'
+* @see \App\Http\Controllers\RecipesGenerationController::status
+* @see app/Http/Controllers/RecipesGenerationController.php:58
+* @route '/recipes/generations/{recipesGenerationId}/status'
 */
-status.get = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+status.get = (args: { recipesGenerationId: string | number } | [recipesGenerationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: status.url(args, options),
     method: 'get',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:58
-* @route '/recipes/generations/{generationId}/status'
+* @see \App\Http\Controllers\RecipesGenerationController::status
+* @see app/Http/Controllers/RecipesGenerationController.php:58
+* @route '/recipes/generations/{recipesGenerationId}/status'
 */
-status.head = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+status.head = (args: { recipesGenerationId: string | number } | [recipesGenerationId: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: status.url(args, options),
     method: 'head',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:58
-* @route '/recipes/generations/{generationId}/status'
+* @see \App\Http\Controllers\RecipesGenerationController::status
+* @see app/Http/Controllers/RecipesGenerationController.php:58
+* @route '/recipes/generations/{recipesGenerationId}/status'
 */
-const statusForm = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const statusForm = (args: { recipesGenerationId: string | number } | [recipesGenerationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: status.url(args, options),
     method: 'get',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:58
-* @route '/recipes/generations/{generationId}/status'
+* @see \App\Http\Controllers\RecipesGenerationController::status
+* @see app/Http/Controllers/RecipesGenerationController.php:58
+* @route '/recipes/generations/{recipesGenerationId}/status'
 */
-statusForm.get = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+statusForm.get = (args: { recipesGenerationId: string | number } | [recipesGenerationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: status.url(args, options),
     method: 'get',
 })
 
 /**
-* @see \App\Http\Controllers\RecipeGenerationController::status
-* @see app/Http/Controllers/RecipeGenerationController.php:58
-* @route '/recipes/generations/{generationId}/status'
+* @see \App\Http\Controllers\RecipesGenerationController::status
+* @see app/Http/Controllers/RecipesGenerationController.php:58
+* @route '/recipes/generations/{recipesGenerationId}/status'
 */
-statusForm.head = (args: { generationId: string | number } | [generationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+statusForm.head = (args: { recipesGenerationId: string | number } | [recipesGenerationId: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: status.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',

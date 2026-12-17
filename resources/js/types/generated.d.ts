@@ -145,12 +145,6 @@ export type RecipeAIGeneratedStoreRequestData = {
   tags: Array<TagRequestData>;
   image: File | null;
 };
-export type RecipeAIGenerationRequestData = {
-  prompt?: string;
-  message?: Array<any>;
-  context?: Array<any>;
-  image_generation?: boolean;
-};
 export type RecipeAIPromptResourceData = {
   id: string;
   name: string;
@@ -161,6 +155,7 @@ export type RecipeAIPromptResourceData = {
 export type RecipeDestroyRequestData = {
   ids: Array<string>;
 };
+export type RecipeDietEnum = 'vegetarian' | 'vegan';
 export type RecipeFiltersRequestData = {
   tags?: Array<number> | null;
   meal_times?: Array<number> | null;
@@ -178,6 +173,9 @@ export type RecipeIngredientResourceData = {
   unit: string;
   category_id: number;
 };
+export type RecipePrefillRequestData = {
+  prompt: string;
+};
 export type RecipeResourceData = {
   id: string;
   user_id: number;
@@ -194,6 +192,7 @@ export type RecipeResourceData = {
   created_at: string | null;
   updated_at: string | null;
 };
+export type RecipeRestrictionEnum = 'gluten_free' | 'dairy_free';
 export type RecipeSearchRequestData = {
   search?: string;
   ingredients_search?: string;

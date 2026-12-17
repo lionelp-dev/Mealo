@@ -2,30 +2,30 @@
 
 namespace Tests\Integration\Actions\Recipes;
 
-use App\Actions\Recipes\RecipeGenerateStarterPackAction;
-use App\Jobs\RecipeAIGenerationJob;
+use App\Actions\Recipes\StarterRecipesDispatchAction;
+use App\Jobs\StarterRecipesGenerationJob;
 use App\Models\MealTime;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
 
 use function Tests\createUserWithWorkspace;
 
-describe('RecipeGenerateStarterPackAction', function () {
+describe('StarterRecipesDispatchAction', function () {
     beforeEach(fn () => Bus::fake());
 
     test('dispatches one chained AI recipe generation job per meal time', function () {
         /** @var \Tests\TestCase $this */
         $user = createUserWithWorkspace();
 
-        app(RecipeGenerateStarterPackAction::class)->execute($user);
+        app(StarterRecipesDispatchAction::class)->execute($user);
 
         Bus::assertChained(
-            array_fill(0, MealTime::query()->count(), RecipeAIGenerationJob::class),
+            array_fill(0, MealTime::query()->count(), StarterRecipesGenerationJob::class),
         );
 
         Bus::assertDispatched(
-            RecipeAIGenerationJob::class,
-            fn (RecipeAIGenerationJob $job): bool => $job->userId === $user->id,
+            StarterRecipesGenerationJob::class,
+            fn (StarterRecipesGenerationJob $job): bool => $job->userId === $user->id,
         );
     });
 
@@ -35,7 +35,7 @@ describe('RecipeGenerateStarterPackAction', function () {
         DB::table('recipe_meal_time')->delete();
         MealTime::query()->delete();
 
-        app(RecipeGenerateStarterPackAction::class)->execute(createUserWithWorkspace());
+        app(StarterRecipesDispatchAction::class)->execute(createUserWithWorkspace());
 
         Bus::assertNothingDispatched();
     });

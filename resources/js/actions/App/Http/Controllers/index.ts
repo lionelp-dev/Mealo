@@ -1,7 +1,7 @@
 import Auth from './Auth'
 import DemoController from './DemoController'
 import RecipeController from './RecipeController'
-import RecipeGenerationController from './RecipeGenerationController'
+import RecipesGenerationController from './RecipesGenerationController'
 import PlannedMealController from './PlannedMealController'
 import ShoppingListController from './ShoppingListController'
 import WorkspaceController from './WorkspaceController'
@@ -13,7 +13,7 @@ const Controllers = {
     Auth: Object.assign(Auth, Auth),
     DemoController: Object.assign(DemoController, DemoController),
     RecipeController: Object.assign(RecipeController, RecipeController),
-    RecipeGenerationController: Object.assign(RecipeGenerationController, RecipeGenerationController),
+    RecipesGenerationController: Object.assign(RecipesGenerationController, RecipesGenerationController),
     PlannedMealController: Object.assign(PlannedMealController, PlannedMealController),
     ShoppingListController: Object.assign(ShoppingListController, ShoppingListController),
     WorkspaceController: Object.assign(WorkspaceController, WorkspaceController),

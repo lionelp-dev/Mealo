@@ -1,6 +1,6 @@
 <?php
 
-// use App\Jobs\RecipeAIGenerationJob;
+// use App\Jobs\StarterRecipesGenerationJob;
 // use App\Models\MealTime;
 // use App\Models\User;
 // use Illuminate\Support\Facades\Bus;
@@ -40,11 +40,11 @@
 //     $user = User::query()->where('email', 'test@example.com')->firstOrFail();
 //
 //     Bus::assertChained(
-//         array_fill(0, MealTime::query()->count(), RecipeAIGenerationJob::class),
+//         array_fill(0, MealTime::query()->count(), StarterRecipesGenerationJob::class),
 //     );
 //
 //     Bus::assertDispatched(
-//         RecipeAIGenerationJob::class,
-//         fn(RecipeAIGenerationJob $job): bool => $job->userId === $user->id,
+//         StarterRecipesGenerationJob::class,
+//         fn(StarterRecipesGenerationJob $job): bool => $job->userId === $user->id,
 //     );
 // });
