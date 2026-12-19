@@ -33,6 +33,8 @@ Installer les dépendances frontend et du service IA :
 pnpm install
 ```
 
+---
+
 Créer les fichiers d'environnement locaux sans remplacer les fichiers existants :
 
 ```bash
@@ -58,12 +60,6 @@ Générer le jeton qui authentifie les requêtes de Laravel auprès du service I
 php artisan ai-services-key:generate
 ```
 
-Créer la base de données SQLite :
-
-```bash
-touch database/database.sqlite
-```
-
 Renseigner les mots de passe utilisés par les utilisateurs créés par les seeders :
 
 ```dotenv
@@ -72,34 +68,40 @@ USERS_DEV_PASSWORD=...
 USERS_TEST_PASSWORD=...
 ```
 
-La clé OpenRouter est facultative pour installer et tester la découverte de recettes : le service IA est configuré par défaut en mode `read`, qui utilise une bibliothèque de recettes existantes. Pour générer du contenu avec l'IA, renseigner une vraie clé OpenRouter dans les deux fichiers :
+---
 
-```dotenv
-# .env (à la racine du projet)
-OPENROUTER_API_KEY=...
+Créer la base de données SQLite :
+
+```bash
+touch database/database.sqlite
 ```
-
-```dotenv
-# api/ai-services-adonis/.env
-OPENROUTER_API_KEY=...
-```
-
-Choisir le mode de découverte des recettes dans le fichier du service IA :
-
-```dotenv
-# api/ai-services-adonis/.env
-RECIPE_GENERATION_MODE=read
-```
-
-- `read` lit des recettes dans une bibliothèque préalablement alimentée, sans génération IA.
-- `generate` génère des recettes avec l'IA et nécessite une clé OpenRouter.
-
-Pour changer de mode, remplacer `read` par `generate` (ou inversement), puis redémarrer le service IA. Voir son [README](api/ai-services-adonis/README.md) pour la configuration et la création de la bibliothèque de recettes.
 
 Appliquer les migrations :
 
 ```bash
 php artisan migrate --seed
+```
+
+---
+
+Par défaut, la découverte de recettes utilise un catalogue local (`read`) afin de permettre à chacun de tester l’application sans clé API OpenRouter.
+
+```dotenv
+# .env (à la racine du projet)
+RECIPE_DISCOVERY_SOURCE=read
+```
+
+Si vous disposez d’une clé API [OpenRouter](https://openrouter.ai/), vous pouvez activer la génération de recettes par IA (`generate`) en modifiant les deux fichiers suivants.
+
+```dotenv
+# .env (à la racine du projet)
+RECIPE_DISCOVERY_SOURCE=generate
+OPENROUTER_API_KEY=...
+```
+
+```dotenv
+# api/ai-services-adonis/.env
+OPENROUTER_API_KEY=...
 ```
 
 ## Démarrage
